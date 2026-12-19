@@ -1,19 +1,16 @@
 import express, { type Express, type Request, type Response } from "express";
 import cors from "cors";
 import userRouter from "./user/userRouter";
+import { corsUrl, domain, port } from "./api";
 
 //execute with node server/server.ts
+//execute with npx tsx watch server/server.ts
 const app: Express = express();
-
-process.loadEnvFile(".env.local");
-const domain: string =
-  (process.env.NEXT_PUBLIC_APP_URL as string) || "127.0.0.1";
-const port: number = Number(process.env.NEXT_PUBLIC_PORT) || 3001;
 
 //cors
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: corsUrl,
   }),
 );
 

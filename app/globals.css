@@ -19,6 +19,60 @@
   }
 }
 
+@layer base {
+  /* Headings */
+  h1 {
+    @apply text-7xl font-bold;
+  }
+  h2 {
+    @apply text-6xl font-bold;
+  }
+  h3 {
+    @apply text-5xl font-semibold;
+  }
+  h4 {
+    @apply text-4xl font-semibold;
+  }
+  h5 {
+    @apply text-2xl font-medium;
+  }
+  h6 {
+    @apply text-xl font-medium;
+  }
+
+  /* Form elements */
+  form input,
+  form select {
+    @apply md:w-70 w-50 p-2 h-13;
+  }
+
+  form label {
+    @apply md:w-30 w-fit relative top-2.5;
+  }
+
+  form select {
+    @apply border rounded-sm;
+  }
+}
+
+@layer components {
+  .form-error {
+    @apply text-red-500 text-sm;
+  }
+
+  .form-section {
+    @apply flex md:flex-row flex-col gap-5;
+  }
+
+  .primary-btn {
+    @apply border-3 border-blue-300 w-50 py-5 rounded-2xl bg-blue-600 text-white cursor-pointer;
+  }
+
+  .primary-btn:hover {
+    @apply bg-blue-300/70 text-black border-blue-600;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
