@@ -1,4 +1,9 @@
-import Gender from "../client-utils/gender";
+import Gender from "../constants/gender";
+
+export type LoginForm = {
+  email: string;
+  password: string;
+};
 
 export type RegisterForm = {
   firstName: string;

@@ -4,12 +4,13 @@ import { domain, port } from "@/server/api";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 
-import Gender from "../client-utils/gender";
-import { RegisterForm } from "../form/registerForm";
-import { RegistrationResponse } from "@/server/server-utils/response";
+import Gender from "../client-utils/constants/gender";
+
+import { RegistrationResponse } from "@/server/server-utils/types/response";
 
 import { IoArrowBackCircleSharp } from "react-icons/io5";
 import Link from "next/link";
+import { RegisterForm } from "../client-utils/types/DTO";
 
 export default function Register() {
   const {
