@@ -1,6 +1,6 @@
 "use client";
 
-import { domain, port } from "@/server/api";
+import { domain, port } from "@/server/apiConfig";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -10,41 +10,56 @@ import { RegistrationResponse } from "@/server/server-utils/types/response";
 
 import { IoArrowBackCircleSharp } from "react-icons/io5";
 import Link from "next/link";
-import { RegisterForm } from "../client-utils/types/DTO";
+import { RegisterForm } from "../client-utils/types/type";
+import PrimaryButton from "../components/PrimaryButton";
 
 export default function Register() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<RegisterForm>();
 
   const [result, setResult] = useState<RegistrationResponse | null>(null);
 
   const onSubmit = async (data: RegisterForm) => {
-    const res = await fetch(`http://${domain}:${port}/register`, {
+    //trim the data sending to backend
+    const payload = {
+      ...data,
+      email: data.email.trim().toLowerCase(),
+      firstName: data.firstName.trim(),
+      middleName: data.middleName?.trim() || null,
+      lastName: data.lastName.trim(),
+    };
+
+    const res = await fetch(`http://${domain}:${port}/api/user/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
+      body: JSON.stringify(payload),
     });
-
-    if (!res.ok) {
-      const errorBody = await res.text();
-      throw new Error(
-        `Register request failed (${res.status}): ${errorBody || res.statusText}`,
-      );
-    }
 
     const result = (await res.json()) as RegistrationResponse;
 
+    if (!res.ok) {
+      //Email already exist
+      setResult(result);
+    }
+
     setResult(result);
+
+    reset();
   };
+
+  function clearResult(): void {
+    setResult(null);
+  }
 
   return (
     <div className="bg-blue-300 min-h-dvh p-20 flex flex-col justify-center items-center">
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="bg-gray-100 rounded-2xl p-10 md:w-130 w-100 flex flex-col items-center gap-5 relative inset-0"
+        className="register-form bg-gray-100 rounded-2xl p-10 md:w-150 w-100 flex flex-col items-center gap-5 relative inset-0"
       >
         <Link href={"/"}>
           <div className="absolute -top-5 -left-10 bg-blue-300 rounded-full z-10 opacity-90">
@@ -58,7 +73,7 @@ export default function Register() {
         </h5>
         {result && (
           <h4
-            className={`${result.status === "passed" ? "text-green-600" : "text-red-600"} text-center`}
+            className={`${result.status === "success" ? "text-green-600" : "text-red-600"} text-center`}
           >
             {result.message}
           </h4>
@@ -68,12 +83,12 @@ export default function Register() {
             <label htmlFor="first-name">First Name:</label>
             <div>
               <input
-                className="border rounded-sm"
                 id="first-name"
                 {...register("firstName", {
                   required: "First name is required",
                   minLength: { value: 2, message: "Min length is 2" },
                 })}
+                onClick={clearResult}
               />
               <p className="form-error">{errors.firstName?.message}</p>
             </div>
@@ -85,9 +100,9 @@ export default function Register() {
             </label>
             <div>
               <input
-                className="border rounded-sm"
                 id="middle-name"
                 {...register("middleName", {})}
+                onClick={clearResult}
               />
               <p className="form-error">{errors.middleName?.message}</p>
             </div>
@@ -96,7 +111,6 @@ export default function Register() {
             <label htmlFor="last-name">Last Name:</label>
             <div>
               <input
-                className="border rounded-sm"
                 id="last-name"
                 {...register("lastName", {
                   required: "Last name is required",
@@ -109,7 +123,7 @@ export default function Register() {
 
           <div className="form-section">
             <label htmlFor="gender">Gender:</label>
-            <select id="gender" {...register("gender")}>
+            <select id="gender" {...register("gender")} onClick={clearResult}>
               {Object.values(Gender).map((gender) => (
                 <option key={gender} value={gender}>
                   {gender}
@@ -122,7 +136,6 @@ export default function Register() {
             <label htmlFor="email">Email:</label>
             <div>
               <input
-                className="border rounded-sm"
                 id="email"
                 {...register("email", {
                   required: "Email is required",
@@ -131,6 +144,7 @@ export default function Register() {
                     message: "Invalid email",
                   },
                 })}
+                onClick={clearResult}
               />
               <p className="form-error">{errors.email?.message}</p>
             </div>
@@ -140,13 +154,13 @@ export default function Register() {
             <label htmlFor="password">Password:</label>
             <div>
               <input
-                className="border rounded-sm"
                 id="password"
                 type="password"
                 {...register("password", {
                   required: "Password is required",
                   minLength: { value: 9, message: "minimum is 9 characters" },
                 })}
+                onClick={clearResult}
               />
               <p className="form-error">{errors.password?.message}</p>
             </div>
@@ -154,9 +168,7 @@ export default function Register() {
         </div>
 
         <div className="text-center">
-          <button type="submit" className="primary-btn">
-            Submit
-          </button>
+          <PrimaryButton type="submit" label="Login" onClick={() => {}} />
         </div>
       </form>
     </div>

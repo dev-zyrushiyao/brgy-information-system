@@ -6,6 +6,7 @@ export type User = {
   gender: string;
   email: string;
   id: string;
+  role: string;
   createdAt: Date;
   updatedAt: Date;
 };

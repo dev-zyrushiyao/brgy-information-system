@@ -1,4 +1,4 @@
-export type Status = "passed" | "failed";
+export type Status = "success" | "failed";
 
 export type RegistrationResponse = {
   message: string;
@@ -11,9 +11,10 @@ export type LoginResponse = {
 };
 
 export type AuthUser = {
-  email: string;
-  firstName: string;
-  lastName: string;
-  token: string;
-  role: string;
+  readonly email: string;
+  readonly firstName: string;
+  readonly middleName?: string | null;
+  readonly lastName: string;
+  readonly token: string;
+  readonly role: string;
 };

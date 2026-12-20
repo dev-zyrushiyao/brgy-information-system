@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'9438977abf6ab9afd169f9fee29336072f58fd297360d288f03c5c24bcf85355'>;
+  StorageHashBase<'3f53191a6ea5ee8df4b4f063599a18ce67af5ee2a07dc8f5dae64999feaaa56c'>;
 export type ExecutionHash =
   ExecutionHashBase<'755ff9ef5b2ef013603e94dc2ff1b7c55ea6167db2d415d00784823fdf5277c9'>;
 export type ProfileHash =
@@ -333,6 +333,7 @@ export namespace Models {
     lastName: FieldOutputTypes['public']['User']['lastName'];
     middleName: FieldOutputTypes['public']['User']['middleName'];
     password: FieldOutputTypes['public']['User']['password'];
+    role: FieldOutputTypes['public']['User']['role'];
     updatedAt: FieldOutputTypes['public']['User']['updatedAt'];
     readonly [RelationKeys]?: never;
   };
@@ -402,13 +403,19 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly middleName: {
+                readonly middle_name: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: true;
                   readonly many: false;
                 };
                 readonly password: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly role: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
@@ -482,6 +489,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly role: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly updatedAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -502,8 +513,9 @@ type ContractBase = Omit<
                 readonly gender: { readonly column: 'gender' };
                 readonly id: { readonly column: 'id' };
                 readonly lastName: { readonly column: 'lastName' };
-                readonly middleName: { readonly column: 'middleName' };
+                readonly middleName: { readonly column: 'middle_name' };
                 readonly password: { readonly column: 'password' };
+                readonly role: { readonly column: 'role' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
               };
             };

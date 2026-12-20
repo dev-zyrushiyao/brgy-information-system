@@ -1,4 +1,6 @@
 enum Role {
-    Administrator = "ADMIN",
-    Staff = "STAFF"
+  Administrator = "ADMIN",
+  Staff = "STAFF",
 }
+
+export default Role;
