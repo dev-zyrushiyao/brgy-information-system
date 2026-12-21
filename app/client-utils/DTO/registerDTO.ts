@@ -9,12 +9,12 @@ export default class RegisterDTO {
   email: string;
   password: string;
 
-  constructor(user: RegisterForm) {
-    this.firstName = user.firstName.trim();
-    this.middleName = user.middleName ?? null;
-    this.lastName = user.lastName.trim();
-    this.gender = user.gender;
-    this.email = user.email.trim().toLocaleLowerCase();
-    this.password = user.password.trim();
+  constructor(form: RegisterForm) {
+    this.firstName = form.firstName.trim();
+    this.middleName = form.middleName?.trim() || null;
+    this.lastName = form.lastName.trim();
+    this.gender = form.gender;
+    this.email = form.email.trim().toLocaleLowerCase();
+    this.password = form.password.trim();
   }
 }

@@ -6,12 +6,17 @@ import { useForm } from "react-hook-form";
 
 import Gender from "../client-utils/constants/gender";
 
-import { RegistrationResponse } from "@/server/server-utils/types/response";
+import {
+  BetterAuthResponse,
+  RegistrationResponse,
+} from "@/server/server-utils/types/response";
 
 import { IoArrowBackCircleSharp } from "react-icons/io5";
 import Link from "next/link";
 import { RegisterForm } from "../client-utils/types/type";
 import PrimaryButton from "../components/PrimaryButton";
+import { signUpEmail } from "better-auth/api";
+import { userSignUp } from "../client-service/signUp";
 
 export default function Register() {
   const {
@@ -21,32 +26,37 @@ export default function Register() {
     formState: { errors },
   } = useForm<RegisterForm>();
 
-  const [result, setResult] = useState<RegistrationResponse | null>(null);
+  const [result, setResult] = useState<BetterAuthResponse | null>(null);
 
-  const onSubmit = async (data: RegisterForm) => {
+  const onSubmit = async (form: RegisterForm) => {
     //trim the data sending to backend
-    const payload = {
-      ...data,
-      email: data.email.trim().toLowerCase(),
-      firstName: data.firstName.trim(),
-      middleName: data.middleName?.trim() || null,
-      lastName: data.lastName.trim(),
-    };
+    // const payload = {
+    //   ...data,
+    //   email: data.email.trim().toLowerCase(),
+    //   firstName: data.firstName.trim(),
+    //   middleName: data.middleName?.trim() || null,
+    //   lastName: data.lastName.trim(),
+    // };
 
-    const res = await fetch(`http://${domain}:${port}/api/user/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+    // const res = await fetch(`http://${domain}:${port}/api/user/register`, {
+    //   method: "POST",
+    //   headers: { "Content-Type": "application/json" },
+    //   body: JSON.stringify(payload),
+    // });
 
-    const result = (await res.json()) as RegistrationResponse;
+    // const result = (await res.json()) as RegistrationResponse;
 
-    if (!res.ok) {
-      //Email already exist
-      setResult(result);
-    }
+    // if (!res.ok) {
+    //   //Email already exist
+    //   setResult(result);
+    // }
 
+    const result = await userSignUp(form);
+
+    console.log(`${result.message} : ${result.code}`);
     setResult(result);
+
+    if (result.code !== "ACCOUNT_CREATION_SUCCESS") return;
 
     reset();
   };
@@ -71,14 +81,15 @@ export default function Register() {
         <h5 className="text-center">
           Brgy Cinco Calamba <br /> Information System Registration Form
         </h5>
-        {result && (
-          <h4
-            className={`${result.status === "success" ? "text-green-600" : "text-red-600"} text-center`}
-          >
-            {result.message}
-          </h4>
-        )}
+
         <div className="wrapper flex flex-col gap-5 p-5">
+          {result && (
+            <h6
+              className={`text-center ${result.code === "ACCOUNT_CREATION_SUCCESS" ? "text-green-600" : "text-red-600"}`}
+            >
+              {result.message ?? "Something went wrong."}
+            </h6>
+          )}
           <div className="form-section">
             <label htmlFor="first-name">First Name:</label>
             <div>

@@ -3,11 +3,11 @@ import cors from "cors";
 import userRouter from "./api/user/userRouter";
 import { corsUrl, domain, port } from "./apiConfig";
 import { toNodeHandler } from "better-auth/node";
-import { auth } from "@/app/client-utils/authentication/authConfig";
+import { auth } from "@/server/authentication/authConfig";
 import { requireRole } from "@/app/client-utils/middleware/requireRole";
 import Role from "./server-utils/constants/role";
 
-//execute with node server/server.ts
+//execute with node server/server.ts or
 //execute with npx tsx watch server/server.ts
 const app: Express = express();
 
@@ -15,6 +15,7 @@ const app: Express = express();
 app.use(
   cors({
     origin: corsUrl,
+    credentials: true, //allows to send and receive cookie and authorization across different origins (BetterAuth)
   }),
 );
 

@@ -1,0 +1,33 @@
+import { domain, port } from "@/server/apiConfig";
+import RegisterDTO from "../client-utils/DTO/registerDTO";
+import { RegisterForm } from "../client-utils/types/type";
+import { BetterAuthResponse } from "@/server/server-utils/types/response";
+
+export async function userSignUp(form: RegisterForm) {
+  //trims the data from the form
+  const dto = new RegisterDTO(form);
+  const name = [dto.firstName, dto.middleName, dto.lastName]
+    .filter(Boolean)
+    .join(" ");
+
+  const payload = { ...dto, name };
+
+  const res = await fetch(`http://${domain}:${port}/api/auth/sign-up/email`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) {
+    const result = (await res.json()) as BetterAuthResponse;
+    return result;
+  }
+
+  //This return type is not part of the response of built-in sign-up/email API of Better Auth
+  //This is a custom message following the pattern of BetterAuthResponse
+  return {
+    code: "ACCOUNT_CREATION_SUCCESS",
+    message: "Account is successfully created",
+  } as BetterAuthResponse;
+}

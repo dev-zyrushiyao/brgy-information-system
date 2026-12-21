@@ -1,6 +1,6 @@
 import { fromNodeHeaders } from "better-auth/node";
 import type { Request, Response, NextFunction } from "express";
-import { auth } from "../authentication/authConfig";
+import { auth } from "../../../server/authentication/authConfig";
 import Role from "@/server/server-utils/constants/role";
 
 //pre-written code
