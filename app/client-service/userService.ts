@@ -1,13 +1,17 @@
 "use server";
 
 import { domain, port } from "@/server/apiConfig";
-import { AuthUser, LoginResponse } from "@/server/server-utils/types/response";
+import {
+  AuthResponse,
+  LoginResponse,
+} from "@/server/server-utils/types/response";
 import LoginDTO from "../client-utils/DTO/loginDTO";
 import { LoginForm } from "../client-utils/types/type";
 
+//userLogin is discontinued service, please use BetterAuth Built-in API
 export async function userLogin(
   formData: FormData,
-): Promise<string | AuthUser> {
+): Promise<string | AuthResponse> {
   const email = formData.get("email");
   const password = formData.get("password");
 
@@ -26,6 +30,6 @@ export async function userLogin(
     return data.message;
   }
 
-  const authUser = (await res.json()) as AuthUser;
+  const authUser = (await res.json()) as AuthResponse;
   return authUser;
 }

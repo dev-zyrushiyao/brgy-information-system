@@ -20,7 +20,7 @@ app.use(
 );
 
 //Api Route with BetterAuth
-//built-in endpoints sign-up, sign-in, sign-out, session checks, callbacks
+//built-in endpoints sign-up, sign-in, sign-out, logout session checks, callbacks
 app.all("/api/auth/*splat", toNodeHandler(auth));
 
 //routes

@@ -1,81 +1,9 @@
-"use client";
+// app/page.tsx
+import { redirect } from "next/navigation";
+import { getServerSession } from "./client-service/authServer";
 
-import Image from "next/image";
-import { useState } from "react";
-import brgyLogo from "@/public/brgy_logo.png";
-import Link from "next/link";
-import PrimaryButton from "./components/PrimaryButton";
-
-import { userSignIn } from "./client-service/signIn";
-import { LoginResponse } from "@/server/server-utils/types/response";
-
-export default function Home() {
-  const [loginResult, setLoginResult] = useState<LoginResponse | null>(null);
-
-  return (
-    <div>
-      <main className="flex flex-row">
-        <div className="left-side bg-blue-200 h-dvh w-full" />
-        <div className="right-side bg-white md:w-250 w-400 h-dvh flex flex-col">
-          <form
-            action={async (formdata) => {
-              setLoginResult(null);
-              const res = await userSignIn(formdata);
-
-              setLoginResult(res);
-            }}
-            className="login-form flex flex-col justify-center items-center w-full h-full gap-7"
-          >
-            <div className="title-wrapper text-center">
-              <div className="img-wrapper relative flex flex-col items-center">
-                <Image
-                  src={brgyLogo}
-                  alt="brgy-cinco-logo"
-                  loading="eager"
-                  height={24 * 4}
-                  width={24 * 4}
-                  className="object-cover inset-0"
-                />
-              </div>
-              <h3>Brgy Cinco Calamba</h3>
-              <h5>Information System</h5>
-            </div>
-
-            <div className="input-wrapper">
-              {loginResult && (
-                <p
-                  role="alert"
-                  className={`${loginResult.status === "failed" ? "text-red-500" : "text-green-500"}`}
-                >
-                  {loginResult.message}
-                </p>
-              )}
-              <div>
-                <label htmlFor="email">Email</label>
-                <input type="email" id="email" name="email" />
-              </div>
-              <div>
-                <label htmlFor="password">Password</label>
-                <input type="password" id="password" name="password" />
-              </div>
-            </div>
-            <PrimaryButton type="submit" label="Login" onClick={() => {}} />
-          </form>
-          <p className="bg-gray-300 p-5">
-            {`Developed by `}
-            <Link href={"https://zyrushiyao.vercel.app/"}>
-              <span className="italic font-semibold"> Zyrus Hiyao</span>
-            </Link>
-            <br />
-            {`Github: `}
-            <Link href={"https://github.com/dev-zyrushiyao"}>
-              <span className="italic font-semibold">
-                https://github.com/dev-zyrushiyao
-              </span>
-            </Link>
-          </p>
-        </div>
-      </main>
-    </div>
-  );
+// HomePage a server component [route as "/"] redirect to login or dashboard if there is existing session
+export default async function HomePage() {
+  const session = await getServerSession();
+  redirect(session ? "/dashboard" : "/login");
 }

@@ -12,6 +12,15 @@ export type LoginResponse = {
   status: Status;
 };
 
+//only use on Prisma ORM Create/JWT + localStorage; skip this if you use Better-Auth
+export type AuthResponse = {
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  email: string;
+  token: string;
+};
+
 //default return type of Better Auth API such as
 //POST /api/auth/sign-up/email and POST /api/auth/sign-in/email
 export type BetterAuthResponse = {

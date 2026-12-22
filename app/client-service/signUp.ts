@@ -3,9 +3,14 @@ import RegisterDTO from "../client-utils/DTO/registerDTO";
 import { RegisterForm } from "../client-utils/types/type";
 import { BetterAuthResponse } from "@/server/server-utils/types/response";
 
-export async function userSignUp(form: RegisterForm) {
+export async function userSignUp(
+  form: RegisterForm,
+): Promise<BetterAuthResponse> {
   //trims the data from the form
+  //the user role is default to 'Staff' please check the prisma ORM for more information
   const dto = new RegisterDTO(form);
+
+  //name is a built-in field from BetterAuth
   const name = [dto.firstName, dto.middleName, dto.lastName]
     .filter(Boolean)
     .join(" ");
@@ -28,6 +33,6 @@ export async function userSignUp(form: RegisterForm) {
   //This is a custom message following the pattern of BetterAuthResponse
   return {
     code: "ACCOUNT_CREATION_SUCCESS",
-    message: "Account is successfully created",
+    message: "Account creation success",
   } as BetterAuthResponse;
 }

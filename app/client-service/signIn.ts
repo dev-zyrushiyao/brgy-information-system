@@ -1,35 +1,41 @@
-import { domain } from "@/server/apiConfig";
-import { LoginResponse } from "@/server/server-utils/types/response";
+import { domain, port } from "@/server/apiConfig";
+import { BetterAuthResponse } from "@/server/server-utils/types/response";
+import LoginDTO from "../client-utils/DTO/loginDTO";
+import { LoginForm } from "../client-utils/types/type";
 
-export async function userSignIn(formData: FormData): Promise<LoginResponse> {
+export async function userSignIn(
+  formData: FormData,
+): Promise<BetterAuthResponse> {
   const email = formData.get("email")?.toString().trim();
   const password = formData.get("password")?.toString().trim();
 
+  const loginForm = { email, password } as LoginForm;
+
+  const dto = new LoginDTO(loginForm);
+
+  //return if email or password is not present
+  //skips posting it to API
   if (!email || !password) {
     return {
-      message: "Email and password are required",
-      status: "failed",
-    } as LoginResponse;
+      message: "Invalid login credentials",
+      code: "INVALID_LOGIN_CREDENTIALS",
+    } as BetterAuthResponse;
   }
 
-  const res = await fetch(`${domain}/api/auth/sign-in/email`, {
+  const res = await fetch(`http://${domain}:${port}/api/auth/sign-in/email`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "include",
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify(dto),
   });
 
   if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    const failed: LoginResponse = {
-      message: err.message ?? "Invalid credentials",
-      status: "failed",
-    };
-    return failed;
+    const result = (await res.json()) as BetterAuthResponse;
+    return result;
   }
 
   return {
-    message: "Signed in",
-    status: "success",
-  } as LoginResponse;
+    message: "Login Success",
+    code: "LOGIN_SUCCESS",
+  } as BetterAuthResponse;
 }
