@@ -13,9 +13,8 @@ export async function getServerSession() {
   if (!res.ok) return null;
   const data = await res.json();
 
-  console.log(data);
-  console.log(cookieHeader);
-
-  console.log("get-session:", res.status, data);
+  // console.log(data);
+  // console.log(cookieHeader);
+  // console.log("get-session:", res.status, data);
   return data?.session ?? null;
 }

@@ -17,6 +17,7 @@ export async function userSignUp(
 
   const payload = { ...dto, name };
 
+  //built-in BetterAuth Api
   const res = await fetch(`http://${domain}:${port}/api/auth/sign-up/email`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
