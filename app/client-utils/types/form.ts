@@ -1,3 +1,4 @@
+
 import Gender from "../constants/gender";
 
 export type LoginForm = {
@@ -13,3 +14,5 @@ export type RegisterForm = {
   email: string;
   password: string;
 };
+
+

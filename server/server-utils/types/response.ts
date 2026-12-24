@@ -1,18 +1,18 @@
+/** @deprecated only use on Prisma ORM Create/JWT + localStorage; skip this if you use Better-Auth. */
 export type Status = "success" | "failed";
 
-//only use on Prisma ORM Create skip; this if you use Better-Auth
+/** @deprecated only use on Prisma ORM Create/JWT + localStorage; skip this if you use Better-Auth. */
 export type RegistrationResponse = {
   message: string;
   status: Status;
 };
 
-//only use on Prisma ORM Create; skip this if you use Better-Auth
+/** @deprecated only use on Prisma ORM Create/JWT + localStorage; skip this if you use Better-Auth. */
 export type LoginResponse = {
   message: string;
   status: Status;
 };
-
-//only use on Prisma ORM Create/JWT + localStorage; skip this if you use Better-Auth
+/** @deprecated only use on Prisma ORM Create/JWT + localStorage; skip this if you use Better-Auth. */
 export type AuthResponse = {
   firstName: string;
   middleName: string;

@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
 import { domain, port } from "@/server/apiConfig";
+import AuthSession from "../client-utils/types/auth-session";
 
-export async function getServerSession() {
+export async function getServerSession(): Promise<AuthSession | null> {
   const cookieHeader = (await cookies()).toString();
   if (!cookieHeader) return null;
 
@@ -11,10 +12,10 @@ export async function getServerSession() {
   });
 
   if (!res.ok) return null;
-  const data = await res.json();
+  const data = (await res.json()) as AuthSession;
 
-  // console.log(data);
+  // console.log(data.user?.name);
   // console.log(cookieHeader);
   // console.log("get-session:", res.status, data);
-  return data?.session ?? null;
+  return data ?? null;
 }

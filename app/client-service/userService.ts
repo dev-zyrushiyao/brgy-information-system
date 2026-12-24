@@ -6,7 +6,7 @@ import {
   LoginResponse,
 } from "@/server/server-utils/types/response";
 import LoginDTO from "../client-utils/DTO/loginDTO";
-import { LoginForm } from "../client-utils/types/type";
+import { LoginForm } from "../client-utils/types/form";
 
 //userLogin is discontinued service, please use BetterAuth Built-in API
 export async function userLogin(

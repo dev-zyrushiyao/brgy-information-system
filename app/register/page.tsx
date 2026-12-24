@@ -13,7 +13,7 @@ import {
 
 import { IoArrowBackCircleSharp } from "react-icons/io5";
 import Link from "next/link";
-import { RegisterForm } from "../client-utils/types/type";
+import { RegisterForm } from "../client-utils/types/form";
 import PrimaryButton from "../components/PrimaryButton";
 import { signUpEmail } from "better-auth/api";
 import { userSignUp } from "../client-service/signUp";

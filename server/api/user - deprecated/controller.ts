@@ -1,16 +1,17 @@
 import type { Request, Response } from "express";
 import { HttpStatus } from "../../server-utils/constants/httpStatus";
 import {
-  AuthUser,
   LoginResponse,
   RegistrationResponse,
 } from "../../server-utils/types/response";
 
 import { createUser, findUserByEmail, loginUser } from "./service";
-import { LoginForm, RegisterForm } from "@/app/client-utils/types/type";
+import { LoginForm, RegisterForm } from "@/app/client-utils/types/form";
 import RegisterDTO from "@/app/client-utils/DTO/registerDTO";
 import LoginDTO from "@/app/client-utils/DTO/loginDTO";
 
+/** @deprecated Please use the built-in sign-up API from BetterAuth (app\client-service\signUp.ts)*/
+//function used for the traditional CRUD , registration
 export async function register(req: Request, res: Response) {
   //JSON
   const data = (req.body ?? {}) as Partial<RegisterForm>;
@@ -85,14 +86,14 @@ export async function login(req: Request, res: Response) {
   }
 
   //for LocalStorage - JWT (placeholder)
-  const authUser: AuthUser = {
-    email: user.email,
-    firstName: user.firstName,
-    middleName: user.middleName ?? null,
-    lastName: user.lastName,
-    role: user.role,
-    token: "aaaaaaa",
-  };
+  // const authUser: AuthUser = {
+  //   email: user.email,
+  //   firstName: user.firstName,
+  //   middleName: user.middleName ?? null,
+  //   lastName: user.lastName,
+  //   role: user.role,
+  //   token: "aaaaaaa",
+  // };
 
-  return res.status(HttpStatus.OK).json(authUser);
+  // return res.status(HttpStatus.OK).json(authUser);
 }

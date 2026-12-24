@@ -1,5 +1,5 @@
 import Gender from "../constants/gender";
-import { RegisterForm } from "../types/type";
+import { RegisterForm } from "../types/form";
 
 export default class RegisterDTO {
   firstName: string;

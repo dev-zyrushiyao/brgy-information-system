@@ -1,6 +1,6 @@
 import { domain, port } from "@/server/apiConfig";
 import RegisterDTO from "../client-utils/DTO/registerDTO";
-import { RegisterForm } from "../client-utils/types/type";
+import { RegisterForm } from "../client-utils/types/form";
 import { BetterAuthResponse } from "@/server/server-utils/types/response";
 
 export async function userSignUp(

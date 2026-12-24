@@ -11,6 +11,7 @@ datasource db {
 
 //Required by BetterAuth: id, name, email, emailVerified, createdAt, updatedAt
 //Optional: image
+//Use for Login and registration
 model User {
   id            String    @id @default(uuid()) @db.Uuid
   name          String
@@ -32,6 +33,7 @@ model User {
 
 //Required: id, accountId, providerId, userId, createdAt, updatedAt
 //Optional: password, accessToken, refreshToken, idToken, accessTokenExpiresAt, refreshTokenExpiresAt, scope
+//Use for Login and registration
 model Account {
   id                    String    @id @default(uuid()) @db.Uuid
   accountId             String // Email or provider id
@@ -68,6 +70,7 @@ model Session {
 }
 
 //Required: id, identifier, value, expiresAt, createdAt, updatedAt
+//not used yet (Better Auth required table)
 model Verification {
   id         String   @id @default(uuid()) @db.Uuid
   identifier String

@@ -1,26 +1,17 @@
-"use client";
+import { getServerSession } from "@/app/client-service/serverSession";
+import DashboardClient from "./DashboardClient";
+import { Suspense } from "react";
 
-import { userSignOut } from "@/app/client-service/signOut";
-import PrimaryButton from "@/app/components/PrimaryButton";
-import { useRouter } from "next/navigation";
-
-import React from "react";
+async function DashboardSession() {
+  const session = await getServerSession();
+  if (!session) return null;
+  return <DashboardClient session={session} />;
+}
 
 export default function DashboardPage() {
-  const router = useRouter();
   return (
-    <div>
-      DashboardPage
-      <PrimaryButton
-        type="button"
-        label="Sign out"
-        onClick={async () => {
-          userSignOut();
-
-          router.replace("/login");
-          router.refresh();
-        }}
-      />
-    </div>
+    <Suspense fallback={<div>Loading......</div>}>
+      <DashboardSession />
+    </Suspense>
   );
 }

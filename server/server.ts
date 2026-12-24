@@ -1,6 +1,6 @@
 import express, { type Express, type Request, type Response } from "express";
 import cors from "cors";
-import userRouter from "./api/user/userRouter";
+import userRouter from "./api/user - deprecated/userRouter";
 import { corsUrl, domain, port } from "./apiConfig";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "@/server/authentication/authConfig";

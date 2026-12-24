@@ -1,4 +1,4 @@
-import { LoginForm } from "../types/type";
+import { LoginForm } from "../types/form";
 
 export default class LoginDTO {
   email: string;
