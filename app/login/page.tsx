@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { FormEvent, useState } from "react";
+import { useState } from "react";
 import brgyLogo from "@/public/brgy_logo.png";
 import Link from "next/link";
 import PrimaryButton from "../components/PrimaryButton";
@@ -12,7 +12,6 @@ import {
   LoginResponse,
 } from "@/server/server-utils/types/response";
 import { useRouter } from "next/navigation";
-import { domain, port } from "@/server/apiConfig";
 
 export default function LoginPage() {
   const [loginResult, setLoginResult] = useState<BetterAuthResponse | null>(
