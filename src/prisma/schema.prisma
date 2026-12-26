@@ -18,9 +18,9 @@ model User {
   email         String    @unique
   emailVerified Boolean   @default(false)
   image         String?
-  firstName     String
+  firstName     String    @map("first_name")
   middleName    String?   @map("middle_name")
-  lastName      String
+  lastName      String    @map("last_name")
   gender        String
   role          String    @default("Staff")
   createdAt     DateTime  @default(now()) @db.Timestamptz(3)
@@ -31,6 +31,7 @@ model User {
   @@map("user")
 }
 
+//pre-written ORM required by BetterAuth
 //Required: id, accountId, providerId, userId, createdAt, updatedAt
 //Optional: password, accessToken, refreshToken, idToken, accessTokenExpiresAt, refreshTokenExpiresAt, scope
 //Use for Login and registration
@@ -53,6 +54,7 @@ model Account {
   @@map("account")
 }
 
+//pre-written ORM required by BetterAuth
 //Required: id, expiresAt, token, createdAt, updatedAt, userId
 //Optional: ipAddress, userAgent
 model Session {
@@ -69,6 +71,7 @@ model Session {
   @@map("session")
 }
 
+//pre-written ORM required by BetterAuth
 //Required: id, identifier, value, expiresAt, createdAt, updatedAt
 //not used yet (Better Auth required table)
 model Verification {
@@ -80,4 +83,23 @@ model Verification {
   updatedAt  DateTime @updatedAt @db.Timestamptz(3)
 
   @@map("verification")
+}
+
+model Resident {
+  id            String   @id @default(uuid()) @db.Uuid
+  name          String
+  firstName     String   @map("first_name")
+  middleName    String?  @map("middle_name")
+  lastName      String   @map("last_name")
+  gender        String
+  address       String
+  area          String
+  contactNumber String?  @map("contact_number")
+  email         String?
+  image         String?
+  birthday      DateTime @db.Date
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime @updatedAt @db.Timestamptz(3)
+
+  @@map("resident")
 }

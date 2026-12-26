@@ -6,6 +6,7 @@ import { toNodeHandler } from "better-auth/node";
 import { auth } from "@/server/authentication/authConfig";
 import { requireRole } from "@/app/client-utils/middleware/requireRole";
 import Role from "./server-utils/constants/role";
+import adminRouter from "./api/admin/adminRouter";
 
 //execute with node server/server.ts or
 //execute with npx tsx watch server/server.ts
@@ -25,12 +26,14 @@ app.all("/api/auth/*splat", toNodeHandler(auth));
 
 //routes
 app.use(express.json());
-//routes-user (postponed) - use built-in api for sign-in and sign up
-app.use("/api/user", userRouter);
+
+//routes-user (Deprecated)
+// used for standard registration/login; use built-in api of Better Auth for sign-in and sign up instead
+// app.use("/api/user", userRouter);
 
 //routes-auth
 // app.use("/api/staff", requireRole(Role.Staff, Role.Administrator), staffRouter);
-// app.use("/api/admin", requireRole(Role.Administrator), adminRouter);
+app.use("/api/admin", requireRole(Role.Administrator), adminRouter);
 
 app.listen(port, () => {
   console.log(`Server is running at http://${domain}:${port}`);

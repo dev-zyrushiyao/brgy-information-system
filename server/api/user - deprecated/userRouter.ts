@@ -3,8 +3,9 @@ import { login, register } from "./controller";
 
 const userRouter = Router();
 
-//@Deprecated
-// standard login method is no longer used due to Better-Auth built-in sign-in API : api/auth/sign-in/email
+/**
+ * @deprecated standard login method is no longer used due to Better-Auth built-in sign-in API : api/auth/sign-in/email
+ */
 userRouter.post("/register", register);
 // userRouter.post("/login", login);
 

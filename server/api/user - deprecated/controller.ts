@@ -6,7 +6,7 @@ import {
 } from "../../server-utils/types/response";
 
 import { createUser, findUserByEmail, loginUser } from "./service";
-import { LoginForm, RegisterForm } from "@/app/client-utils/types/form";
+import {  RegisterForm } from "@/app/client-utils/types/form";
 import RegisterDTO from "@/app/client-utils/DTO/registerDTO";
 import LoginDTO from "@/app/client-utils/DTO/loginDTO";
 

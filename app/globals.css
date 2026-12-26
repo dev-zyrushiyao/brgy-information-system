@@ -65,6 +65,16 @@
   form.login-form label {
     @apply md:w-30 w-fit;
   }
+
+  form.resident-form label {
+    @apply w-full wrap-break-word;
+  }
+
+  form.resident-form input,
+  form.resident-form select,
+  form.resident-form .input-wrapper {
+    @apply w-full;
+  }
 }
 
 @layer components {

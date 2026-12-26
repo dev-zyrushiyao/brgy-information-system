@@ -39,13 +39,13 @@ const navMenu: NavMenu[] = [
   {
     icon: <AiOutlineUserAdd size={24} />,
     label: "Add Resident",
-    link: "/",
+    link: "/residents/new",
     role: [Role.Administrator],
   },
   {
     icon: <AiTwotoneIdcard size={24} />,
     label: "View Residents",
-    link: "/residents",
+    link: "/residents/view",
     role: [Role.Administrator, Role.Staff],
   },
   {
@@ -57,7 +57,7 @@ const navMenu: NavMenu[] = [
   {
     icon: <AiOutlineTeam size={24} />,
     label: "Register",
-    link: "/",
+    link: "/registration",
     role: [Role.Administrator],
   },
   {

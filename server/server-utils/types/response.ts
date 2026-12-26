@@ -27,3 +27,9 @@ export type BetterAuthResponse = {
   message: string;
   code: string;
 };
+
+//use for non-Better Auth API
+export type FormResponse = {
+  message: string;
+  status: boolean;
+};

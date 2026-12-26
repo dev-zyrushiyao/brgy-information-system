@@ -1,0 +1,63 @@
+import { domain, port } from "@/server/apiConfig";
+import residentDTO from "../client-utils/DTO/residentDTO";
+import { ResidentForm } from "../client-utils/types/form";
+import { FormResponse } from "@/server/server-utils/types/response";
+
+export async function adminPostResidence(residentForm: ResidentForm) {
+  const birthdayValue =
+    residentForm.birthday instanceof Date
+      ? residentForm.birthday.toISOString()
+      : String(residentForm.birthday);
+
+  const formData = new FormData();
+  formData.append("firstName", residentForm.firstName.trim());
+  formData.append("middleName", residentForm.middleName?.trim() ?? "");
+  formData.append("lastName", residentForm.lastName.trim());
+  formData.append("gender", residentForm.gender);
+  formData.append("birthday", birthdayValue);
+  formData.append("address", residentForm.address.trim());
+  formData.append("area", residentForm.area);
+  formData.append("contactNumber", residentForm.contactNumber?.trim() ?? "");
+  formData.append("email", residentForm.email?.trim().toLowerCase() ?? "");
+
+  const file =
+    residentForm.image instanceof FileList
+      ? residentForm.image.item(0)
+      : residentForm.image instanceof File
+        ? residentForm.image
+        : null;
+
+  if (file) {
+    formData.append("image", file);
+  }
+
+  //save the form to a new form data
+  //remove the fetch header
+  //remove JSON.stringify
+  //this is to prevent the image input transforming to a empty object {}
+  //sending to backend as multipart/form-data
+  //add multer on adminRoute (express-backend)
+  try {
+    const res = await fetch(
+      `http://${domain}:${port}/api/admin/create/resident`,
+      {
+        method: "POST",
+        credentials: "include",
+        body: formData,
+      },
+    );
+
+    const result = (await res.json()) as FormResponse;
+
+    if (!res.ok) {
+      //return status: false
+      return result;
+    }
+
+    //return status: true
+    return result;
+  } catch (e) {
+    console.log(e);
+    return { status: false, message: `error: ${e}` } as FormResponse;
+  }
+}

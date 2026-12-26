@@ -61,3 +61,8 @@ export type Session = Prisma.SessionModel
  * 
  */
 export type Verification = Prisma.VerificationModel
+/**
+ * Model Resident
+ * 
+ */
+export type Resident = Prisma.ResidentModel

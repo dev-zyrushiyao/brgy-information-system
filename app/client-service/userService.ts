@@ -8,7 +8,9 @@ import {
 import LoginDTO from "../client-utils/DTO/loginDTO";
 import { LoginForm } from "../client-utils/types/form";
 
-//userLogin is discontinued service, please use BetterAuth Built-in API
+/**
+ * @deprecated discontinued service, please use BetterAuth Built-in sign-in API
+ */
 export async function userLogin(
   formData: FormData,
 ): Promise<string | AuthResponse> {
