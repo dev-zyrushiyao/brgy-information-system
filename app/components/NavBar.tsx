@@ -3,7 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { userSignOut } from "../client-service/signOut";
 import Link from "next/link";
 import {
@@ -19,6 +19,8 @@ import Image from "next/image";
 import brgyLogo from "@/public/brgy_logo.png";
 import useAuthStore from "../store/useAuthStore";
 import Role from "@/server/server-utils/constants/role";
+import { getServerSession } from "../client-service/serverSession";
+import AuthSession from "../client-utils/types/auth-session";
 
 type NavMenu = {
   icon: React.ReactNode;
@@ -65,18 +67,34 @@ const navMenu: NavMenu[] = [
   },
 ];
 
+//Gsap Plugin
 gsap.registerPlugin(useGSAP); // register the hook to avoid React version discrepancies
 
-export default function NavBar() {
+type AuthSessionProp = {
+  session: AuthSession;
+};
+
+export default function NavBar({ session }: AuthSessionProp) {
   const router = useRouter();
 
-  const authSession = useAuthStore((store) => store.authSession);
-  const updateAuthSession = useAuthStore((store) => store.updateAuthSession);
-
-  const userRole = authSession?.user?.role;
+  const userRole = session?.user?.role;
   const visibleMenu = userRole
     ? navMenu.filter((menu) => menu.role.includes(userRole as Role))
     : [];
+
+  //Zustand state
+  const authSession = useAuthStore((store) => store.authSession);
+  const updateAuthSession = useAuthStore((store) => store.updateAuthSession);
+
+  useEffect(() => {
+    //saves the session as state
+    //session state to be used in (protected)/page to prevent fetching on each page
+    if (!session) {
+      throw new Error(`Session is not found`);
+    }
+
+    updateAuthSession(session);
+  }, [session, updateAuthSession]);
 
   async function handleSignOut() {
     userSignOut();
@@ -135,7 +153,7 @@ export default function NavBar() {
   };
 
   return (
-    <div ref={container} className=" opacity-0 h-dvh fixed">
+    <div ref={container} className="opacity-0 h-dvh fixed">
       <nav className="bg-blue-200 w-100 h-full  flex flex-row p-7 ">
         <div className="h-full p-5 flex flex-col gap-7">
           <div className="title-wrapper flex flex-row items-center gap-5">
@@ -153,14 +171,14 @@ export default function NavBar() {
           </div>
           <section className="greetings">
             <span className="lg:text-2xl text-xl">Good Day!</span>
-            {authSession && (
+            {session && (
               <div>
-                <h4>{authSession.user?.name}</h4>
-                <h6>{authSession.user?.role}</h6>
+                <h4>{session.user?.name}</h4>
+                <h6>{session.user?.role}</h6>
               </div>
             )}
           </section>
-          <section className="menu-wrapper flex flex-col gap-3 ">
+          <section className="menu-wrapper flex flex-col gap-7 ">
             {visibleMenu.map((menu, index) =>
               menu.link ? (
                 <Link key={index} href={menu.link}>
