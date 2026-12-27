@@ -1,6 +1,6 @@
 "use server";
 
-import { domain, port } from "@/server/apiConfig";
+import { domain, port } from "@/server/config/apiDomainPort";
 import {
   AuthResponse,
   LoginResponse,

@@ -1,4 +1,4 @@
-import { domain, port } from "@/server/apiConfig";
+import { domain, port } from "@/server/config/apiDomainPort";
 import { BetterAuthResponse } from "@/server/server-utils/types/response";
 import LoginDTO from "../client-utils/DTO/loginDTO";
 import { LoginForm } from "../client-utils/types/form";

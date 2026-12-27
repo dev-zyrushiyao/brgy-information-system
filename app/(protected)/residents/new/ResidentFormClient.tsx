@@ -5,22 +5,34 @@ import Gender from "@/app/client-utils/constants/gender";
 import { ResidentForm } from "@/app/client-utils/types/form";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import useAuthStore from "@/app/store/useAuthStore";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { Slide, ToastContainer, toast } from "react-toastify";
+import {
+  BadgeCheck,
+  CircleAlert,
+  Info,
+  LoaderCircle,
+  TriangleAlert,
+} from "lucide-react";
 
 export default function ResidentFormClient() {
   const router = useRouter();
-
 
   //Zustand state
   const authSession = useAuthStore((store) => store.authSession);
   const updateAuthSession = useAuthStore((store) => store.updateAuthSession);
 
+  //state
+  const [preview, setPreview] = useState<string | null>(null);
+
   const {
     register,
     handleSubmit,
     resetField,
+    reset,
     formState: { errors },
   } = useForm<ResidentForm>();
 
@@ -28,6 +40,8 @@ export default function ResidentFormClient() {
     const input = document.getElementById("image") as HTMLInputElement | null;
     if (input) input.value = "";
     resetField("image", { defaultValue: null });
+
+    setPreview(null);
   }
 
   return (
@@ -35,11 +49,29 @@ export default function ResidentFormClient() {
       <h4>New Resident</h4>
       <form
         className="resident-form bg-white p-5 rounded-sm flex flex-col gap-10 md:w-150 w-70"
-        onSubmit={handleSubmit((residentForm) => {
+        onSubmit={handleSubmit(async (residentForm) => {
           const confirmed = confirm("Create this resident record?");
           if (!confirmed) return;
 
-          adminPostResidence(residentForm);
+          // Toastify
+          const toastLoading = toast.loading("Saving record...");
+
+          try {
+            const result = await adminPostResidence(residentForm);
+            if (result) {
+              toast.update(toastLoading, {
+                render: `${result.message}`,
+                type: result.status ? "success" : "error",
+                isLoading: false,
+                autoClose: 4000,
+              });
+
+              reset();
+              setPreview(null);
+            }
+          } catch (e) {
+            throw new Error(`${e}`);
+          }
         })}
       >
         <div className="flex lg:flex-row flex-col gap-3 items-center">
@@ -166,16 +198,22 @@ export default function ResidentFormClient() {
             <p className="form-error">{errors.email?.message}</p>
           </div>
         </div>
-        <div className="flex lg:flex-row flex-col gap-3 items-center">
+        <div className="flex lg:flex-row flex-col gap-3  items-center">
           <label htmlFor="image">
             Image: <span className="text-gray-500">(Optional)</span>
           </label>
           <div className="input-wrapper">
             <input
+              className="block w-full text-sm text-gray-600 file:mr-4 file:rounded-md file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-blue-700"
               id="image"
               type="file"
               accept="image/jpeg,image/png"
+
               {...register("image", {
+                onChange: (e) => {
+                  const file = e.target.files?.[0];
+                  if (file) setPreview(URL.createObjectURL(file));
+                },
                 validate: {
                   fileType: (value) => {
                     const file =
@@ -197,6 +235,23 @@ export default function ResidentFormClient() {
             <p className="form-error">{errors.image?.message}</p>
           </div>
         </div>
+
+        {preview && (
+          <div className="file-preview flex flex-col items-end ">
+            <div className="relative">
+              <span className="text-sm">Preview:</span>
+              <Image
+                src={preview}
+                alt="preview-file"
+
+                height={200}
+                width={200}
+                unoptimized
+              />
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-row justify-around">
           <PrimaryButton
             label="Add new Resident"
@@ -212,6 +267,28 @@ export default function ResidentFormClient() {
           </button>
         </div>
       </form>
+      <ToastContainer
+        transition={Slide}
+        position="bottom-right"
+        icon={({ type, isLoading, theme }) => {
+          if (isLoading)
+            return <LoaderCircle className="stroke-gray-500 animate-spin" />;
+
+          // theme is not used in this example but you could
+          switch (type) {
+            case "info":
+              return <Info className="stroke-indigo-400" />;
+            case "error":
+              return <CircleAlert className="stroke-red-500" />;
+            case "success":
+              return <BadgeCheck className="stroke-green-500" />;
+            case "warning":
+              return <TriangleAlert className="stroke-yellow-500" />;
+            default:
+              return null;
+          }
+        }}
+      />
     </main>
   );
 }

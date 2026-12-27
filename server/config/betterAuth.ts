@@ -3,7 +3,7 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { Pool } from "pg";
 import bcrypt from "bcrypt";
-import { corsUrl } from "../apiConfig";
+import { corsUrl } from "./apiDomainPort";
 import { randomUUID } from "crypto";
 import { prisma } from "@/src/prisma/prisma";
 

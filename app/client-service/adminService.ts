@@ -1,4 +1,4 @@
-import { domain, port } from "@/server/apiConfig";
+import { domain, port } from "@/server/config/apiDomainPort";
 import residentDTO from "../client-utils/DTO/residentDTO";
 import { ResidentForm } from "../client-utils/types/form";
 import { FormResponse } from "@/server/server-utils/types/response";

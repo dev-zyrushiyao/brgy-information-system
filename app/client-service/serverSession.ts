@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { domain, port } from "@/server/apiConfig";
+import { domain, port } from "@/server/config/apiDomainPort";
 import AuthSession from "../client-utils/types/auth-session";
 
 export async function getServerSession(): Promise<AuthSession | null> {

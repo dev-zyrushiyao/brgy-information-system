@@ -1,7 +1,6 @@
-import { domain, port } from "@/server/apiConfig";
+import { domain, port } from "@/server/config/apiDomainPort";
 
 export async function userSignOut() {
-
   //built-in BetterAuth Api
   const res = await fetch(`http://${domain}:${port}/api/auth/sign-out`, {
     method: "POST",

@@ -1,5 +1,5 @@
 import { db } from "@/src/prisma/db";
-import { hashPassword, verifyPassword } from "../../security/bcrypt";
+import { hashPassword, verifyPassword } from "../../config/bcrypt";
 
 import User from "../../server-utils/types/user";
 import { LoginForm } from "@/app/client-utils/types/form";

@@ -1,6 +1,6 @@
 "use client";
 
-import { domain, port } from "@/server/apiConfig";
+import { domain, port } from "@/server/config/apiDomainPort";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 
