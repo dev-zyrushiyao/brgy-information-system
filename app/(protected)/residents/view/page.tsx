@@ -1,20 +1,50 @@
 "use client";
 
+import { fetchResidents } from "@/app/client-service/staffService";
+import InformationCard from "@/app/components/InformationCard";
 import useAuthStore from "@/app/store/useAuthStore";
-import { useState } from "react";
+import { Resident } from "@/src/generated/prisma/client";
+import { Divide } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export default function ViewResidentPage() {
   const authSession = useAuthStore((store) => store.authSession);
   const updateAuthSession = useAuthStore((store) => store.updateAuthSession);
 
+  //state
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [residents, setResidents] = useState<Resident[] | []>([]);
+  const [selectedResident, setSelectedResident] = useState<Resident | null>(
+    null,
+  );
+
+  useEffect(() => {
+    async function getResidents() {
+      try {
+        const data = await fetchResidents();
+        setResidents(data);
+      } catch (e) {
+        console.log(e);
+      }
+    }
+
+    getResidents();
+  }, []);
+
+  const filteredResident = residents.filter(
+    (fr) =>
+      fr.name.toLocaleLowerCase().includes(searchQuery.trim().toLowerCase()) ||
+      fr.area
+        .toLocaleLowerCase()
+        .includes(searchQuery.trim().toLocaleLowerCase()),
+  );
 
   return (
     <main className="flex lg:flex-row flex-col md:gap-0 gap-5">
       <div className="flex flex-col h-[80vh] w-full gap-2 ">
         <div className="flex md:flex-row flex-col justify-between items-center ">
           <h4>View Resident</h4>
-          <div className="bg-amber-100">
+          <div className="">
             <span className="md:text-xl text-lg pr-5">Search:</span>
             <input
               type="text"
@@ -37,61 +67,38 @@ export default function ViewResidentPage() {
             <div className="w-1/2 border-r p-1">Name</div>
             <div className="w-1/2 p-1">Location</div>
           </div>
-          <div className="bg-white w-full h-full overflow-y-scroll  ">
-            {Array.from({ length: 30 }, (_, index) => {
-              return (
-                <div
-                  key={index}
-                  className="flex flex-row hover:bg-sky-200 pl-3"
-                >
-                  <div className="w-1/2 border-r p-1 ">Zyrus Hiyao</div>
-                  <div className="w-1/2 p-1">Dennis 1</div>
-                </div>
-              );
-            })}
+          <div
+            className={`bg-white w-full h-full ${filteredResident.length && "overflow-y-scroll"}`}
+          >
+            {filteredResident.length ? (
+              filteredResident.map((resident, index) => {
+                return (
+                  <div
+                    key={index}
+                    className="flex flex-row hover:bg-sky-200 pl-3"
+                    onClick={() => {
+                      setSelectedResident(resident);
+                    }}
+                  >
+                    <div className="w-1/2 border-r p-1 ">{resident.name}</div>
+                    <div className="w-1/2 p-1">{resident.area}</div>
+                  </div>
+                );
+              })
+            ) : (
+              <div className="flex flex-col justify-center items-center h-full hover:bg-sky-200 pl-3 ">
+                <h4 className="text-gray-500">No Records Found</h4>
+              </div>
+            )}
           </div>
         </div>
       </div>
 
       <div className="wrapper md:h-auto w-full h-full flex flex-col justify-end items-center">
-        <div className="information-card border lg:p-10 rounded-sm bg-white w-fit p-3">
-          <h3>Information</h3>
-          <div className="image bg-gray-300 md:w-80 md:h-80 w-30 h-30"></div>
-          <div className="text-xl flex flex-row gap-2">
-            <span className="font-semibold">Name:</span>
-            <span>Zyrus Hiyao</span>
-          </div>
-          <div className="text-xl flex flex-row gap-2">
-            <span className="font-semibold">Gender:</span>
-            <span>Male</span>
-          </div>
-          <div className="text-xl flex flex-row gap-2">
-            <span className="font-semibold">Birthday:</span>
-            <span>Jan 1, 1990</span>
-          </div>
-          <div className="text-xl flex flex-row gap-2">
-            <span className="font-semibold">Address:</span>
-            <span>Mulawin St , 1234 Lot 11</span>
-          </div>
-          <div className="text-xl flex flex-row gap-2">
-            <span className="font-semibold">Area:</span>
-            <span>Dennis 1</span>
-          </div>
-          <div className="text-xl flex flex-row gap-2">
-            <span className="font-semibold">Contact Number:</span>
-            <span>091512345678</span>
-          </div>
-          <div className="text-xl flex flex-row gap-2">
-            <span className="font-semibold">Email:</span>
-            <span className="hover:underline hover:text-blue-800">
-              <a href="mailto:test@email.com">test@email.com</a>
-            </span>
-          </div>
-          <div className="text-xl flex flex-row gap-2">
-            <span className="font-semibold">Current Resident:</span>
-            <span>True</span>
-          </div>
-        </div>
+        {/* information card */}
+        {selectedResident && (
+          <InformationCard residentInfo={selectedResident} />
+        )}
       </div>
     </main>
   );

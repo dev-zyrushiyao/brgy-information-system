@@ -11,6 +11,7 @@ import { auth } from "@/server/config/betterAuth";
 import { requireRole } from "@/app/client-utils/middleware/requireRole";
 import Role from "./server-utils/constants/role";
 import adminRouter from "./api/admin/adminRouter";
+import staffRouter from "./api/staff/staffRouter";
 
 //execute with node server/server.ts or
 //execute with npx tsx watch server/server.ts
@@ -36,8 +37,12 @@ app.use(express.json());
 // app.use("/api/user", userRouter);
 
 //routes-auth
-// app.use("/api/staff", requireRole(Role.Staff, Role.Administrator), staffRouter);
 app.use("/api/admin", requireRole(Role.Administrator), adminRouter);
+app.use(
+  "/api/staff/",
+  requireRole(Role.Administrator, Role.Staff),
+  staffRouter,
+);
 
 app.listen(port, () => {
   console.log(`Server is running at http://${domain}:${port}`);

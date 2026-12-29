@@ -173,7 +173,9 @@ export default function NavBar({ session }: AuthSessionProp) {
             <span className="lg:text-2xl text-xl">Good Day!</span>
             {session && (
               <div>
-                <h4>{session.user?.name}</h4>
+                <h4>
+                  {session.user?.firstName} {session.user?.lastName}
+                </h4>
                 <h6>{session.user?.role}</h6>
               </div>
             )}
