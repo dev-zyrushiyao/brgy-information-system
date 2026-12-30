@@ -16,12 +16,9 @@ export default async function ProtectedLayout({
   //checks session to all /app/(protected)/* Routes
   const session = await getServerSession();
   const userRole = session?.user?.role;
-  if (!session || !allowedRoles.includes(userRole as Role)) redirect("/login");
 
-  //session is passed to NavBar Component so it can sign out
-  // NavBar Component saves the session as State
-  // State is used on every (protected)/page routes to prevent repeated fetching
-  // Layout -> Session -> NavBar -> State(Session) -> Page
+  //check if there is a session or the user role accessing the page is allowed. else, redirect unknown roles/no session back to /login
+  if (!session || !allowedRoles.includes(userRole as Role)) redirect("/login");
 
   return (
     <>

@@ -2,7 +2,12 @@ import residentDTO from "@/app/client-utils/DTO/residentDTO";
 import { ResidentForm } from "@/app/client-utils/types/form";
 
 import { Request, Response } from "express";
-import { addResident, findResidentById, updateResidentRecord } from "./service";
+import {
+  addResident,
+  findResidentById,
+  findUserById,
+  updateResidentRecord,
+} from "./service";
 import { FormResponse } from "@/server/server-utils/types/response";
 import { HttpStatus } from "@/server/server-utils/constants/httpStatus";
 
@@ -99,5 +104,25 @@ export async function updateResident(req: Request, res: Response) {
       status: false,
       message: "Server error while updating resident",
     } as FormResponse);
+  }
+}
+
+export async function fetchUser(req: Request, res: Response) {
+  try {
+    const id = typeof req.params.id === "string" ? req.params.id : "";
+    const user = await findUserById(id);
+
+    if (!user) {
+      return res
+        .status(HttpStatus.NOT_FOUND)
+        .json({ message: "User is not found" });
+    }
+
+    return res.status(HttpStatus.OK).json(user);
+  } catch (e) {
+    console.log(e);
+    return res
+      .status(HttpStatus.INTERNAL_SERVER_ERROR)
+      .json({ message: "Failed to fetch the user" });
   }
 }

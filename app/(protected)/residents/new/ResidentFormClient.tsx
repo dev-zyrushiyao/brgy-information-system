@@ -1,4 +1,5 @@
 "use client";
+
 import { adminPostResidence } from "@/app/client-service/adminService";
 import Area from "@/app/client-utils/constants/area";
 import Gender from "@/app/client-utils/constants/gender";
@@ -6,8 +7,7 @@ import { ResidentForm } from "@/app/client-utils/types/form";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import useAuthStore from "@/app/store/useAuthStore";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Slide, ToastContainer, toast } from "react-toastify";
 import {

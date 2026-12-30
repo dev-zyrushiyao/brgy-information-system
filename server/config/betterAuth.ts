@@ -24,6 +24,7 @@ export const auth = betterAuth({
       hash: (password) => bcrypt.hash(password, 10),
       verify: ({ hash, password }) => bcrypt.compare(password, hash),
     },
+    autoSignIn: false,
   },
 
   //User Table (custom fields not included in Better Auth required fields)

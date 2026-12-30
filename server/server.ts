@@ -4,7 +4,7 @@ import "./config/cloudinary";
 
 import express, { type Express, type Request, type Response } from "express";
 import cors from "cors";
-import userRouter from "./api/user - deprecated/userRouter";
+import userRouter from "./api/user - legacy @deprecated/userRouter";
 import { corsUrl, domain, port } from "./config/apiDomainPort";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "@/server/config/betterAuth";

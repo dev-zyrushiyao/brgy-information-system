@@ -1,8 +1,8 @@
-import residentDTO from "@/app/client-utils/DTO/residentDTO";
 import { ResidentForm } from "@/app/client-utils/types/form";
 import { prisma } from "@/src/prisma/prisma";
 import { uploadPhoto } from "../cloudinary/service";
-import { Resident } from "@/src/generated/prisma/client";
+import { Resident, User } from "@/src/generated/prisma/client";
+import { IoMdReturnLeft } from "react-icons/io";
 
 export async function addResident(
   dto: Omit<ResidentForm, "image">,
@@ -90,5 +90,19 @@ export async function updateResidentRecord(
   } catch (e) {
     console.log(e);
     return false;
+  }
+}
+
+export async function findUserById(id: string): Promise<User | undefined> {
+  try {
+    const user = await prisma.user.findUnique({ where: { id } });
+
+    if (!user) {
+      return;
+    }
+
+    return user ?? undefined;
+  } catch (e) {
+    console.log(e);
   }
 }

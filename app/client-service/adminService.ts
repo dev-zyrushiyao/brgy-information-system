@@ -2,6 +2,7 @@ import { domain, port } from "@/server/config/apiDomainPort";
 import residentDTO from "../client-utils/DTO/residentDTO";
 import { ResidentForm } from "../client-utils/types/form";
 import { FormResponse } from "@/server/server-utils/types/response";
+import { User } from "@/src/generated/prisma/client";
 
 export async function adminPostResidence(residentForm: ResidentForm) {
   const birthdayValue =
@@ -146,4 +147,30 @@ export async function adminUpdateResident(
     console.log(e);
     return { status: false, message: `error: ${e}` } as FormResponse;
   }
+}
+
+export async function searchUser(
+  id: string,
+): Promise<User | undefined | string> {
+  const res = await fetch(
+    `http://${domain}:${port}/api/admin/search/user/${id}`,
+    {
+      headers: { "Content-Type": "application/json" },
+      method: "GET",
+      credentials: "include",
+    },
+  );
+
+  if (!res.ok) {
+    try {
+      const message = await res.text();
+      console.log(message);
+    } catch (e) {
+      console.log(e);
+    }
+  }
+
+  const user = await res.json();
+
+  return user;
 }

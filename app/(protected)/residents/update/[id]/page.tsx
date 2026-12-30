@@ -7,7 +7,7 @@ import ResidentUpdateForm from "./ResidentUpdateForm";
 
 type RouteParams = Promise<{ id: string }>;
 
-export async function GuardedForm({ params }: { params: RouteParams }) {
+export async function GuardForm({ params }: { params: RouteParams }) {
   const { id } = await params;
 
   const session = await getServerSession();
@@ -16,14 +16,14 @@ export async function GuardedForm({ params }: { params: RouteParams }) {
   return <ResidentUpdateForm id={id} />;
 }
 
-export default async function UpdateResident({
+export default async function UpdateResidentPage({
   params,
 }: {
   params: RouteParams;
 }) {
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <GuardedForm params={params} />
+      <GuardForm params={params} />
     </Suspense>
   );
 }

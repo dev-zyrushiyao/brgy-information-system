@@ -19,7 +19,6 @@ import Image from "next/image";
 import brgyLogo from "@/public/brgy_logo.png";
 import useAuthStore from "../store/useAuthStore";
 import Role from "@/server/server-utils/constants/role";
-import { getServerSession } from "../client-service/serverSession";
 import AuthSession from "../client-utils/types/auth-session";
 import { IoIosEye, IoIosEyeOff } from "react-icons/io";
 import maskChar from "../client-utils/mask";
@@ -54,7 +53,7 @@ const navMenu: NavMenu[] = [
   {
     icon: <AiOutlineStar size={24} />,
     label: "Assign Role",
-    link: "/",
+    link: "/assign",
     role: [Role.Administrator],
   },
   {

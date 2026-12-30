@@ -4,7 +4,7 @@ import { getServerSession } from "@/app/client-service/serverSession";
 import ResidentFormClient from "./ResidentFormClient";
 import Role from "@/server/server-utils/constants/role";
 
-async function GuardedForm() {
+async function GuardForm() {
   const session = await getServerSession();
   if (session?.user?.role !== Role.Administrator) redirect("/dashboard");
 
@@ -14,7 +14,7 @@ async function GuardedForm() {
 export default function NewResidentPage() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <GuardedForm />
+      <GuardForm />
     </Suspense>
   );
 }

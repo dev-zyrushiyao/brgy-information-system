@@ -1,5 +1,10 @@
 import { Router } from "express";
-import { createResident, getResidentById, updateResident } from "./controller";
+import {
+  createResident,
+  fetchUser,
+  getResidentById,
+  updateResident,
+} from "./controller";
 import { upload } from "@/server/config/multer";
 
 const adminRouter = Router();
@@ -10,5 +15,6 @@ adminRouter.patch(
   upload.single("image"),
   updateResident,
 );
+adminRouter.get("/search/user/:id", fetchUser);
 
 export default adminRouter;
