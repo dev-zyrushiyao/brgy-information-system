@@ -2,15 +2,21 @@ import residentDTO from "@/app/client-utils/DTO/residentDTO";
 import { ResidentForm } from "@/app/client-utils/types/form";
 
 import { Request, Response } from "express";
-import { addResident } from "./service";
+import { addResident, findResidentById, updateResidentRecord } from "./service";
 import { FormResponse } from "@/server/server-utils/types/response";
 import { HttpStatus } from "@/server/server-utils/constants/httpStatus";
 
-export async function createResident(req: Request, res: Response) {
-  try {
-    const residentForm = (req.body ?? {}) as Omit<ResidentForm, "image">;
-    const file = req.file as Express.Multer.File;
+const allowedTypes: string[] = ["image/jpeg", "image/png"];
 
+export async function createResident(req: Request, res: Response) {
+  const residentForm = (req.body ?? {}) as Omit<ResidentForm, "image">;
+  const file = req.file as Express.Multer.File;
+
+  if (!allowedTypes.includes(file.mimetype)) {
+    throw new Error("Unsupported file");
+  }
+
+  try {
     //DTO handles trimming and nulling values
     const dto = new residentDTO(residentForm);
     const image = req.file?.buffer ? file : null;
@@ -35,6 +41,63 @@ export async function createResident(req: Request, res: Response) {
     return res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
       status: false,
       message: "Server error while saving resident",
+    } as FormResponse);
+  }
+}
+
+export async function getResidentById(req: Request, res: Response) {
+  try {
+    const id = typeof req.params.id === "string" ? req.params.id : "";
+    const resident = await findResidentById(id);
+
+    if (!resident) {
+      return res
+        .status(HttpStatus.NOT_FOUND)
+        .json({ message: "Resident Record not found" });
+    }
+
+    return res.status(HttpStatus.OK).json(resident);
+  } catch (e) {
+    return res
+      .status(HttpStatus.INTERNAL_SERVER_ERROR)
+      .json({ message: `${e}: Failed to fetch resident record` });
+  }
+}
+
+export async function updateResident(req: Request, res: Response) {
+  const residentForm = (req.body ?? {}) as Omit<ResidentForm, "image">;
+  const file = req.file as Express.Multer.File;
+  const id = typeof req.params.id === "string" ? req.params.id : "";
+
+  if (!allowedTypes.includes(file.mimetype)) {
+    throw new Error("Unsupported file");
+  }
+
+  try {
+    //DTO handles trimming and nulling values
+    const dto = new residentDTO(residentForm);
+    const image = req.file?.buffer ? file : null;
+
+    const result = await updateResidentRecord(id, dto, image);
+
+    if (!result) {
+      //result: false
+      return res.status(HttpStatus.BAD_REQUEST).json({
+        status: false,
+        message: "Failed to update resident",
+      } as FormResponse);
+    }
+
+    //result:true
+    return res.status(HttpStatus.CREATED).json({
+      status: true,
+      message: "Resident information successfully updated!",
+    } as FormResponse);
+  } catch (e) {
+    console.error(e);
+    return res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
+      status: false,
+      message: "Server error while updating resident",
     } as FormResponse);
   }
 }

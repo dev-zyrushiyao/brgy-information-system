@@ -19,8 +19,6 @@ import {
 } from "lucide-react";
 
 export default function ResidentFormClient() {
-  const router = useRouter();
-
   //Zustand state
   const authSession = useAuthStore((store) => store.authSession);
   const updateAuthSession = useAuthStore((store) => store.updateAuthSession);

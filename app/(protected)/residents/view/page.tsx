@@ -40,35 +40,32 @@ export default function ViewResidentPage() {
   );
 
   return (
-    <main className="flex lg:flex-row flex-col md:gap-0 gap-5">
-      <div className="flex flex-col h-[80vh] w-full gap-2 ">
-        <div className="flex md:flex-row flex-col justify-between items-center ">
+    <main className="flex lg:flex-row flex-col  gap-5">
+      <div className="flex flex-col max-h-[80vh] h-fit w-full gap-2 ">
+        <div className="flex md:flex-row flex-col justify-between items-end ">
           <h4>View Resident</h4>
-          <div className="">
+          <div className="md:w-80 w-full">
             <span className="md:text-xl text-lg pr-5">Search:</span>
             <input
               type="text"
               placeholder="Juan Dela Cruz"
               onChange={(e) => {
                 //filter the overall data
-                //refactor it once there is a data to be filtered
                 const textInput = e.currentTarget.value;
                 setSearchQuery(textInput);
-
-                console.log(searchQuery);
               }}
               className="bg-white border-2 rounded-sm px-2 py-3 w-full"
             />
           </div>
         </div>
 
-        <div className="wrapper md:h-full h-full w-full overflow-hidden">
+        <div className="wrapper lg:h-full w-full overflow-hidden">
           <div className="flex flex-row border bg-gray-800 text-white ">
             <div className="w-1/2 border-r p-1">Name</div>
             <div className="w-1/2 p-1">Location</div>
           </div>
           <div
-            className={`bg-white w-full h-full ${filteredResident.length && "overflow-y-scroll"}`}
+            className={`bg-white w-full md:h-full sm:h-fit sm:max-h-full  ${filteredResident.length && "overflow-y-scroll"}`}
           >
             {filteredResident.length ? (
               filteredResident.map((resident, index) => {

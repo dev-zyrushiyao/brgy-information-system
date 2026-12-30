@@ -61,3 +61,89 @@ export async function adminPostResidence(residentForm: ResidentForm) {
     return { status: false, message: `error: ${e}` } as FormResponse;
   }
 }
+
+export async function fetchResidentById(id: string) {
+  try {
+    const res = await fetch(
+      `http://${domain}:${port}/api/admin/view/resident/${id}`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        method: "GET",
+        credentials: "include",
+      },
+    );
+
+    if (!res.ok) {
+      const message = await res.text();
+      throw new Error(message);
+    }
+
+    const data = await res.json();
+    return data;
+  } catch (e) {
+    console.log(e);
+    throw new Error(`${e}`);
+  }
+}
+
+export async function adminUpdateResident(
+  id: string,
+  residentForm: ResidentForm,
+) {
+  const birthdayValue =
+    residentForm.birthday instanceof Date
+      ? residentForm.birthday.toISOString()
+      : String(residentForm.birthday);
+
+  console.log(birthdayValue);
+
+  const formData = new FormData();
+  formData.append("firstName", residentForm.firstName.trim());
+  formData.append("middleName", residentForm.middleName?.trim() ?? "");
+  formData.append("lastName", residentForm.lastName.trim());
+  formData.append("gender", residentForm.gender);
+  formData.append("birthday", birthdayValue);
+  formData.append("address", residentForm.address.trim());
+  formData.append("area", residentForm.area);
+  formData.append("contactNumber", residentForm.contactNumber?.trim() ?? "");
+  formData.append("email", residentForm.email?.trim().toLowerCase() ?? "");
+
+  const file =
+    residentForm.image instanceof FileList
+      ? residentForm.image.item(0)
+      : residentForm.image instanceof File
+        ? residentForm.image
+        : null;
+
+  if (file) {
+    formData.append("image", file);
+  }
+
+  //same logic as createResident API
+  //sends as multipart file
+  try {
+    const res = await fetch(
+      `http://${domain}:${port}/api/admin/update/resident/${id}`,
+      {
+        method: "PATCH",
+        credentials: "include",
+        body: formData,
+      },
+    );
+
+    const result = (await res.json()) as FormResponse;
+
+    if (!res.ok) {
+      //return status: false
+      return result;
+    }
+
+    //return status: true
+    return result;
+  } catch (e) {
+    console.log(e);
+    return { status: false, message: `error: ${e}` } as FormResponse;
+  }
+}
