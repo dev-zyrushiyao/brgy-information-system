@@ -21,6 +21,9 @@ import useAuthStore from "../store/useAuthStore";
 import Role from "@/server/server-utils/constants/role";
 import { getServerSession } from "../client-service/serverSession";
 import AuthSession from "../client-utils/types/auth-session";
+import { IoIosEye, IoIosEyeOff } from "react-icons/io";
+import maskChar from "../client-utils/mask";
+import { Slide, toast, ToastContainer } from "react-toastify";
 
 type NavMenu = {
   icon: React.ReactNode;
@@ -85,6 +88,9 @@ export default function NavBar({ session }: AuthSessionProp) {
   //Zustand state
   const authSession = useAuthStore((store) => store.authSession);
   const updateAuthSession = useAuthStore((store) => store.updateAuthSession);
+
+  //state
+  const [hidden, setHidden] = useState<boolean>(true);
 
   useEffect(() => {
     //saves the session as state
@@ -177,6 +183,38 @@ export default function NavBar({ session }: AuthSessionProp) {
                   {session.user?.firstName} {session.user?.lastName}
                 </h4>
                 <h6>{session.user?.role}</h6>
+                <div className="py-5">
+                  <span className="font-semibold">Identification Number:</span>
+                  <div className="flex flex-row gap-3 h-fit w-50 ">
+                    <span
+                      className="hover:bg-blue-800 hover:text-white text-sm flex flex-col justify-center break-all cursor-pointer p-2"
+                      title="copy ID"
+                      onClick={() => {
+                        if (!session.user?.id) return;
+                        navigator.clipboard.writeText(session.user?.id);
+                        toast.info("ID Copied");
+                      }}
+                    >
+                      {hidden
+                        ? maskChar(
+                            session.user ? session.user.id : `NO ID TO DISPLAY`,
+                          )
+                        : session.user?.id}
+                    </span>
+                    <span
+                      className="flex flex-col justify-center"
+                      onClick={() => {
+                        setHidden(!hidden);
+                      }}
+                    >
+                      {hidden ? (
+                        <IoIosEyeOff size={24} title="unmask" />
+                      ) : (
+                        <IoIosEye size={24} title="mask" />
+                      )}
+                    </span>
+                  </div>
+                </div>
               </div>
             )}
           </section>
@@ -241,6 +279,11 @@ export default function NavBar({ session }: AuthSessionProp) {
           </div>
         </div>
       </nav>
+      <ToastContainer
+        position="bottom-center"
+        autoClose={2000}
+        transition={Slide}
+      />
     </div>
   );
 }
