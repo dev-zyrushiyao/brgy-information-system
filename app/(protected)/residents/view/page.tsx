@@ -42,7 +42,7 @@ export default function ViewResidentPage() {
   return (
     <main className="flex lg:flex-row flex-col  gap-5">
       <div className="flex flex-col max-h-[80vh] h-fit w-full gap-2 ">
-        <div className="flex md:flex-row flex-col justify-between items-end ">
+        <div className="flex md:flex-row flex-col justify-between md:items-end items-start ">
           <h4>View Resident</h4>
           <div className="md:w-80 w-full">
             <span className="md:text-xl text-lg pr-5">Search:</span>

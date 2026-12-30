@@ -74,11 +74,14 @@ export async function updateResident(req: Request, res: Response) {
   const file = req.file as Express.Multer.File;
   const id = typeof req.params.id === "string" ? req.params.id : "";
 
-  if (!allowedTypes.includes(file.mimetype)) {
-    throw new Error("Unsupported file");
-  }
-
   try {
+    if (file && !allowedTypes.includes(file.mimetype)) {
+      return res.status(HttpStatus.BAD_REQUEST).json({
+        status: false,
+        message: "Unsupported file",
+      } as FormResponse);
+    }
+
     //DTO handles trimming and nulling values
     const dto = new residentDTO(residentForm);
     const image = req.file?.buffer ? file : null;
