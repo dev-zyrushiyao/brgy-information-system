@@ -1,15 +1,16 @@
 "use client";
 
-import { searchUser } from "@/app/client-service/adminService";
+import { findUser, userPromote } from "@/app/client-service/adminService";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import useAuthStore from "@/app/store/useAuthStore";
 import { auth } from "@/server/config/betterAuth";
 import Role from "@/server/server-utils/constants/role";
 import { User } from "@/src/generated/prisma/client";
 import { useState } from "react";
+import { Slide, toast, ToastContainer } from "react-toastify";
 
 export default function AssignClient() {
-  const [search, setSearch] = useState<User | null>(null);
+  const [searchUser, setSearchUser] = useState<User | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   //Zustand state
@@ -18,23 +19,39 @@ export default function AssignClient() {
 
   return (
     <main className="h-full w-full flex flex-col justify-center items-center">
-      {search?.id === authSession?.user?.id && (
+      {searchUser && searchUser.id === authSession?.user?.id && (
         <span className="text-yellow-500 font-bold text-xl bg-white p-3 rounded-t-lg">{`You can't promote yourself`}</span>
       )}
 
-      {search && (
+      {searchUser && (
         <div className="bg-white flex flex-col p-5 rounded-2xl">
           Search Result:
           <hr />
-          <span>User: {search.name}</span>
-          <span>ID: {search.id}</span>
-          <span>Role: {search.role}</span>
+          <span>User: {searchUser.name}</span>
+          <span>ID: {searchUser.id}</span>
+          <span>Role: {searchUser.role}</span>
           <button
-            className={`p-2 ${search.id === authSession?.user?.id ? "bg-gray-400 text-gray-300" : "bg-amber-300"}`}
-            disabled={search.id === authSession?.user?.id}
-            onClick={() => console.log}
+            className={`p-2 ${searchUser.id === authSession?.user?.id ? "bg-gray-400 text-gray-300" : "bg-amber-300"} cursor-pointer`}
+            disabled={searchUser.id === authSession?.user?.id}
+            onClick={async () => {
+              if (!searchUser) {
+                return;
+              }
+
+              const loadingToastId = toast.loading("Updating user role..");
+
+              const result = await userPromote(searchUser.id);
+
+              toast.update(loadingToastId, {
+                render: `${result.message}`,
+                type: result.status ? "success" : "error",
+                isLoading: false,
+                autoClose: 1000,
+                onClose: () => setSearchUser(null),
+              });
+            }}
           >
-            {search.role === Role.Administrator
+            {searchUser.role === Role.Administrator
               ? "Demote to Staff"
               : "Promote to Admin"}
           </button>
@@ -48,18 +65,18 @@ export default function AssignClient() {
           if (!id) return;
 
           try {
-            const user = await searchUser(id.trim());
+            const user = await findUser(id.trim());
             if (!user) {
               console.log("Not found");
-              setSearch(null);
+              setSearchUser(null);
               setErrorMsg("User not found");
               return;
             }
 
-            setSearch(user as User);
+            setSearchUser(user as User);
             setErrorMsg(null);
           } catch (e) {
-            setSearch(null);
+            setSearchUser(null);
             setErrorMsg("User not found");
           }
         }}
@@ -78,6 +95,11 @@ export default function AssignClient() {
 
         <PrimaryButton label="Search User" type="submit" onClick={() => {}} />
       </form>
+      <ToastContainer
+        position="bottom-center"
+        autoClose={2000}
+        transition={Slide}
+      />
     </main>
   );
 }

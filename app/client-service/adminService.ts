@@ -147,9 +147,7 @@ export async function adminUpdateResident(
   }
 }
 
-export async function searchUser(
-  id: string,
-): Promise<User | undefined | string> {
+export async function findUser(id: string): Promise<User | undefined | string> {
   const res = await fetch(
     `http://${domain}:${port}/api/admin/search/user/${id}`,
     {
@@ -193,5 +191,31 @@ export async function deleteResidentRecord(id: string) {
     return message;
   } catch (e) {
     console.log(e);
+  }
+}
+
+export async function userPromote(id: string) {
+  try {
+    const res = await fetch(
+      `http://${domain}:${port}/api/admin/update/role/user/${id}`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        method: "PATCH",
+        credentials: "include",
+      },
+    );
+
+    const result = (await res.json()) as FormResponse;
+
+    if (!res.ok) {
+      return result;
+    }
+
+    return result;
+  } catch (e) {
+    console.log(e);
+    return { status: false, message: `error: ${e}` } as FormResponse;
   }
 }

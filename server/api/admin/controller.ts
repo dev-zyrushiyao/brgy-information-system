@@ -7,6 +7,7 @@ import {
   deleteResidentById,
   findResidentById,
   findUserById,
+  promoteRole,
   updateResidentRecord,
 } from "./service";
 import { FormResponse } from "@/server/server-utils/types/response";
@@ -145,16 +146,48 @@ export async function removeResident(req: Request, res: Response) {
         .json({ status: false, message: "Failed to delete resident record" });
     }
 
-    return res
-      .status(HttpStatus.OK)
-      .json({
-        status: true,
-        message: "Resident record is successfully deleted",
-      });
+    return res.status(HttpStatus.OK).json({
+      status: true,
+      message: "Resident record is successfully deleted",
+    });
   } catch (e) {
     console.log(e);
     return res
       .status(HttpStatus.INTERNAL_SERVER_ERROR)
       .json({ status: false, message: "Unable to perform delete" });
+  }
+}
+
+export async function promoteUser(req: Request, res: Response) {
+  try {
+    const id = typeof req.params.id === "string" ? req.params.id.trim() : "";
+    const targetUser = await findUserById(id);
+
+    if (!targetUser) {
+      return res.status(HttpStatus.NOT_FOUND).json({
+        status: false,
+        message: `Unable to find user records of id: ${id}`,
+      });
+    }
+
+    const promotedUser = await promoteRole(targetUser);
+
+    if (!promotedUser) {
+      return res.status(HttpStatus.NOT_FOUND).json({
+        status: false,
+        message: `Failed to update the user with the id: ${id}`,
+      });
+    }
+
+    return res.status(HttpStatus.OK).json({
+      status: true,
+      message: `User: ${promotedUser.name} role has been updated to ${promotedUser.role}`,
+    });
+  } catch (e) {
+    console.log(e);
+    return res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
+      status: false,
+      message: `Failed to perform role update`,
+    });
   }
 }

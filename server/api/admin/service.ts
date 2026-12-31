@@ -3,6 +3,7 @@ import { prisma } from "@/src/prisma/prisma";
 import { deletePhoto, uploadPhoto } from "../cloudinary/service";
 import { Resident, User } from "@/src/generated/prisma/client";
 import { formatToCloudinaryId } from "@/server/server-utils/utils";
+import Role from "@/server/server-utils/constants/role";
 
 export async function addResident(
   dto: Omit<ResidentForm, "image">,
@@ -136,5 +137,26 @@ export async function deleteResidentById(id: string): Promise<boolean> {
   } catch (e) {
     console.log(e);
     return false;
+  }
+}
+
+export async function promoteRole(user: User) {
+  try {
+    const updatedUser = await prisma.user.update({
+      where: { id: user.id },
+      data: {
+        role: user.role === Role.Staff ? Role.Administrator : Role.Staff,
+      },
+      select: {
+        name: true,
+        role: true,
+      },
+    });
+
+    //returns {name , role}
+    return updatedUser;
+  } catch (e) {
+    console.log(e);
+    return null;
   }
 }

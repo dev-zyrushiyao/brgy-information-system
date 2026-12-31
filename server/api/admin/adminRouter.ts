@@ -3,6 +3,7 @@ import {
   createResident,
   fetchUser,
   getResidentById,
+  promoteUser,
   removeResident,
   updateResident,
 } from "./controller";
@@ -21,5 +22,6 @@ adminRouter.delete("/delete/resident/:id", removeResident);
 
 //User
 adminRouter.get("/search/user/:id", fetchUser);
+adminRouter.patch("/update/role/user/:id" , promoteUser)
 
 export default adminRouter;
