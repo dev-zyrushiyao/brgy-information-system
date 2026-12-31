@@ -4,6 +4,7 @@ import { ResidentForm } from "@/app/client-utils/types/form";
 import { Request, Response } from "express";
 import {
   addResident,
+  deleteResidentById,
   findResidentById,
   findUserById,
   updateResidentRecord,
@@ -17,11 +18,14 @@ export async function createResident(req: Request, res: Response) {
   const residentForm = (req.body ?? {}) as Omit<ResidentForm, "image">;
   const file = req.file as Express.Multer.File;
 
-  if (!allowedTypes.includes(file.mimetype)) {
-    throw new Error("Unsupported file");
-  }
-
   try {
+    if (file && !allowedTypes.includes(file.mimetype)) {
+      return res.status(HttpStatus.BAD_REQUEST).json({
+        status: false,
+        message: "Unsupported file type",
+      } as FormResponse);
+    }
+
     //DTO handles trimming and nulling values
     const dto = new residentDTO(residentForm);
     const image = req.file?.buffer ? file : null;
@@ -112,7 +116,7 @@ export async function updateResident(req: Request, res: Response) {
 
 export async function fetchUser(req: Request, res: Response) {
   try {
-    const id = typeof req.params.id === "string" ? req.params.id : "";
+    const id = typeof req.params.id === "string" ? req.params.id.trim() : "";
     const user = await findUserById(id);
 
     if (!user) {
@@ -127,5 +131,30 @@ export async function fetchUser(req: Request, res: Response) {
     return res
       .status(HttpStatus.INTERNAL_SERVER_ERROR)
       .json({ message: "Failed to fetch the user" });
+  }
+}
+
+export async function removeResident(req: Request, res: Response) {
+  try {
+    const id = typeof req.params.id === "string" ? req.params.id.trim() : "";
+    const deleted = await deleteResidentById(id);
+
+    if (!deleted) {
+      return res
+        .status(HttpStatus.BAD_REQUEST)
+        .json({ status: false, message: "Failed to delete resident record" });
+    }
+
+    return res
+      .status(HttpStatus.OK)
+      .json({
+        status: true,
+        message: "Resident record is successfully deleted",
+      });
+  } catch (e) {
+    console.log(e);
+    return res
+      .status(HttpStatus.INTERNAL_SERVER_ERROR)
+      .json({ status: false, message: "Unable to perform delete" });
   }
 }

@@ -1,21 +1,20 @@
 import { ResidentForm } from "@/app/client-utils/types/form";
 import { prisma } from "@/src/prisma/prisma";
-import { uploadPhoto } from "../cloudinary/service";
+import { deletePhoto, uploadPhoto } from "../cloudinary/service";
 import { Resident, User } from "@/src/generated/prisma/client";
-import { IoMdReturnLeft } from "react-icons/io";
+import { formatToCloudinaryId } from "@/server/server-utils/utils";
 
 export async function addResident(
   dto: Omit<ResidentForm, "image">,
   image?: Express.Multer.File | null,
-) {
+): Promise<boolean> {
   const name = [dto.firstName, dto.middleName, dto.lastName]
     .filter(Boolean)
     .join(" ");
 
   try {
-    const uploadUrl = image ? await uploadPhoto(image) : null;
-
-    await prisma.resident.create({
+    //create the resident without the photo
+    const resident = await prisma.resident.create({
       data: {
         name,
         firstName: dto.firstName,
@@ -27,9 +26,23 @@ export async function addResident(
         contactNumber: dto.contactNumber,
         email: dto.email,
         birthday: dto.birthday,
-        image: uploadUrl,
+        image: null,
       },
     });
+
+    //if image exist
+    //format the id to a cloudinary photo id and upload the image and the custom cloudinary id
+    //having a custom cloudinary id to be able to properly target the image to delete and update the photo
+    if (image) {
+      const cloudinaryPhotoId = formatToCloudinaryId(resident.id);
+      const uploadUrl = image
+        ? await uploadPhoto(image, cloudinaryPhotoId)
+        : null;
+      await prisma.resident.update({
+        where: { id: resident.id },
+        data: { image: uploadUrl },
+      });
+    }
 
     return true;
   } catch (e) {
@@ -55,7 +68,7 @@ export async function updateResidentRecord(
   id: string,
   dto: Omit<ResidentForm, "image">,
   image?: Express.Multer.File | null,
-) {
+): Promise<boolean> {
   const name = [dto.firstName, dto.middleName, dto.lastName]
     .filter(Boolean)
     .join(" ");
@@ -64,7 +77,7 @@ export async function updateResidentRecord(
     const existing = await prisma.resident.findUniqueOrThrow({ where: { id } });
 
     //if existing record doesn't have image , check the image multipart if a file is attached then upload it. else, use the existing image
-    const cloudinaryPhotoId = `resident_${id}`;
+    const cloudinaryPhotoId = formatToCloudinaryId(id);
     const uploadUrl = image
       ? await uploadPhoto(image, cloudinaryPhotoId)
       : existing.image;
@@ -104,5 +117,24 @@ export async function findUserById(id: string): Promise<User | undefined> {
     return user ?? undefined;
   } catch (e) {
     console.log(e);
+  }
+}
+
+export async function deleteResidentById(id: string): Promise<boolean> {
+  try {
+    await prisma.resident.delete({ where: { id } });
+
+    const cloudinaryPhotoId = formatToCloudinaryId(id);
+    const result = await deletePhoto(cloudinaryPhotoId);
+
+    if (!result) {
+      console.log("Failed to delete Resident");
+      return false;
+    }
+
+    return true;
+  } catch (e) {
+    console.log(e);
+    return false;
   }
 }

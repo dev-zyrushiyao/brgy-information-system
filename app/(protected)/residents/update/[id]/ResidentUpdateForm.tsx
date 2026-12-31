@@ -1,6 +1,5 @@
 "use client";
 import {
-  adminPostResidence,
   adminUpdateResident,
   fetchResidentById,
 } from "@/app/client-service/adminService";
@@ -11,7 +10,7 @@ import PrimaryButton from "@/app/components/PrimaryButton";
 import useAuthStore from "@/app/store/useAuthStore";
 import Image from "next/image";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Slide, ToastContainer, toast } from "react-toastify";
 import {
@@ -84,15 +83,16 @@ export default function ResidentFormClient({ id }: { id: string }) {
                 render: `${result.message}`,
                 type: result.status ? "success" : "error",
                 isLoading: false,
-                autoClose: 4000,
+                autoClose: 2000,
                 onClose: () => {
                   if (result.status) {
                     router.replace("/residents/view");
+                    router.refresh();
+                    reset();
                   }
                 },
               });
 
-              reset();
               setPreview(null);
             }
           } catch (e) {
@@ -255,7 +255,6 @@ export default function ResidentFormClient({ id }: { id: string }) {
               id="image"
               type="file"
               accept="image/jpeg,image/png"
-
               {...register("image", {
                 onChange: (e) => {
                   const file = e.target.files?.[0];
@@ -282,6 +281,22 @@ export default function ResidentFormClient({ id }: { id: string }) {
             <p className="form-error">{errors.image?.message}</p>
           </div>
         </div>
+
+        {resident.image && !preview && (
+          <div className="file-preview flex flex-col items-end ">
+            <div className="relative">
+              <span className="text-sm">Current Photo:</span>
+              <Image
+                src={resident.image}
+                alt="preview-file"
+
+                height={200}
+                width={200}
+                unoptimized
+              />
+            </div>
+          </div>
+        )}
 
         {preview && (
           <div className="file-preview flex flex-col items-end ">

@@ -6,10 +6,17 @@ if (typeof process.loadEnvFile === "function") {
 }
 
 //backend
-export const domain: string =
-  (process.env.NEXT_PUBLIC_APP_URL as string) || "127.0.0.1";
+export const domain: string = (
+  (process.env.NEXT_PUBLIC_APP_URL as string) || "127.0.0.1"
+).trim();
 export const port: number = Number(process.env.NEXT_PUBLIC_PORT) || 8080;
 
 //cors - frontend
-export const corsUrl =
-  (process.env.NEXT_CORS_URL as string) || "http://127.0.0.1:3000";
+export const corsUrl: string = (
+  (process.env.NEXT_CORS_URL as string) || "http://127.0.0.1:3000"
+).trim();
+
+//cloudinary target folder
+export const cloudinaryResidentFolder: string = (
+  (process.env.CLOUDINARY_RESIDENT_FOLDER as string) || ""
+).trim();

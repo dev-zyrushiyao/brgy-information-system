@@ -6,6 +6,7 @@ import useAuthStore from "@/app/store/useAuthStore";
 import { Resident } from "@/src/generated/prisma/client";
 import { Divide } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Slide, ToastContainer } from "react-toastify";
 
 export default function ViewResidentPage() {
   const authSession = useAuthStore((store) => store.authSession);
@@ -29,7 +30,7 @@ export default function ViewResidentPage() {
     }
 
     getResidents();
-  }, []);
+  }, [residents]);
 
   const filteredResident = residents.filter(
     (fr) =>
@@ -97,6 +98,11 @@ export default function ViewResidentPage() {
           <InformationCard residentInfo={selectedResident} />
         )}
       </div>
+      <ToastContainer
+        position="bottom-center"
+        autoClose={2000}
+        transition={Slide}
+      />
     </main>
   );
 }

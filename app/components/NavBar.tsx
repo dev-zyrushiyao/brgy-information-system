@@ -158,7 +158,7 @@ export default function NavBar({ session }: AuthSessionProp) {
   };
 
   return (
-    <div ref={container} className="opacity-0 h-dvh fixed">
+    <div ref={container} className="opacity-0 h-dvh fixed z-10">
       <nav className="bg-blue-200 w-100 h-full  flex flex-row p-7 ">
         <div className="h-full p-5 flex flex-col gap-7">
           <div className="title-wrapper flex flex-row items-center gap-5">

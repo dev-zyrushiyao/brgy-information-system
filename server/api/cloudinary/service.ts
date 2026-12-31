@@ -1,22 +1,22 @@
+import { cloudinaryResidentFolder } from "@/server/config/apiDomainPort";
 import { v2 as cloudinary } from "cloudinary";
+
+//cloudinary folder
+const targetFolder: string = cloudinaryResidentFolder;
 
 export async function uploadPhoto(
   file: Express.Multer.File,
-  cloudinaryPhotoId?: string,
+  photoId?: string,
 ): Promise<string | null> {
-  //cloudinary folder
-  const targetFolder: string = "brgy-information-system-residents";
-
   if (!file) throw new Error("No file provided");
-  
-  
+
   const result = new Promise<string | null>((resolve, reject) => {
     cloudinary.uploader
       .upload_stream(
         {
           folder: targetFolder,
-          ...(cloudinaryPhotoId && {
-            public_id: cloudinaryPhotoId,
+          ...(photoId && {
+            public_id: photoId,
             overwrite: true,
             invalidate: true,
           }),
@@ -35,4 +35,21 @@ export async function uploadPhoto(
   });
 
   return result;
+}
+
+export async function deletePhoto(photoId: string) {
+  const deletePath = `${targetFolder}/${photoId}`;
+
+  const { result: boolean } = await cloudinary.uploader.destroy(deletePath, {
+    resource_type: "image",
+    invalidate: true,
+  });
+
+  if (!boolean) {
+    //delte failed
+    return false;
+  }
+
+  //delete passed
+  return true;
 }

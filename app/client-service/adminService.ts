@@ -98,8 +98,6 @@ export async function adminUpdateResident(
       ? residentForm.birthday.toISOString()
       : String(residentForm.birthday);
 
-  console.log(birthdayValue);
-
   const formData = new FormData();
   formData.append("firstName", residentForm.firstName.trim());
   formData.append("middleName", residentForm.middleName?.trim() ?? "");
@@ -173,4 +171,27 @@ export async function searchUser(
   const user = await res.json();
 
   return user;
+}
+
+export async function deleteResidentRecord(id: string) {
+  try {
+    const res = await fetch(
+      `http://${domain}:${port}/api/admin/delete/resident/${id}`,
+      {
+        headers: { "Content-Type": "application/json" },
+        method: "DELETE",
+        credentials: "include",
+      },
+    );
+
+    if (!res.ok) {
+      const message = await res.text();
+      return message;
+    }
+
+    const message = await res.json();
+    return message;
+  } catch (e) {
+    console.log(e);
+  }
 }

@@ -25,7 +25,7 @@ export default async function ProtectedLayout({
       {
         <div className="flex flex-row">
           <NavBar session={session} />
-          <div className="bg-blue-300 min-h-dvh w-full py-10 pl-40 pr-5">
+          <div className="bg-blue-300 min-h-dvh w-full py-10 pl-40 pr-5 ">
             {children}
           </div>
         </div>
