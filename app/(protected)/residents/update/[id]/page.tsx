@@ -3,7 +3,7 @@ import Role from "@/server/server-utils/constants/role";
 
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import ResidentUpdateForm from "./ResidentUpdateForm";
+import ResidentUpdateForm from "./ResidentUpdateFormClient";
 
 type RouteParams = Promise<{ id: string }>;
 

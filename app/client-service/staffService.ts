@@ -21,3 +21,24 @@ export async function fetchResidents(): Promise<Resident[] | []> {
     return [];
   }
 }
+
+export async function fetchResidentStatistics() {
+  try {
+    const res = await fetch(
+      `http://${domain}:${port}/api/staff/view/resident-statistics`,
+      {
+        headers: { "Content-Type": "application/json" },
+        method: "GET",
+        credentials: "include",
+      },
+    );
+
+    if (!res.ok) return [];
+
+    const statistics = await res.json();
+    return statistics;
+  } catch (e) {
+    console.log(e);
+    return [];
+  }
+}

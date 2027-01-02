@@ -111,6 +111,13 @@ export default function ResidentFormClient({ id }: { id: string }) {
               {...register("firstName", {
                 required: "First name is required",
                 maxLength: { value: 15, message: "Max length is 15" },
+                onChange: (e) => {
+                  e.target.value = e.target.value.replace(/[^A-Za-z\s]/g, "");
+                },
+                pattern: {
+                  value: /^[A-Za-z\s]+$/,
+                  message: "Letters and spaces only",
+                },
               })}
             />
             <p className="form-error">{errors.firstName?.message}</p>
@@ -128,6 +135,13 @@ export default function ResidentFormClient({ id }: { id: string }) {
               type="text"
               {...register("middleName", {
                 maxLength: { value: 15, message: "Max length is 15" },
+                onChange: (e) => {
+                  e.target.value = e.target.value.replace(/[^A-Za-z\s]/g, "");
+                },
+                pattern: {
+                  value: /^[A-Za-z\s]+$/,
+                  message: "Letters and spaces only",
+                },
               })}
             />
             <p className="form-error">{errors.middleName?.message}</p>
@@ -144,6 +158,13 @@ export default function ResidentFormClient({ id }: { id: string }) {
               {...register("lastName", {
                 required: "Last name is required",
                 maxLength: { value: 15, message: "Max length is 15" },
+                onChange: (e) => {
+                  e.target.value = e.target.value.replace(/[^A-Za-z\s]/g, "");
+                },
+                pattern: {
+                  value: /^[A-Za-z\s]+$/,
+                  message: "Letters and spaces only",
+                },
               })}
             />
             <p className="form-error">{errors.lastName?.message}</p>
@@ -156,7 +177,7 @@ export default function ResidentFormClient({ id }: { id: string }) {
               defaultValue={resident.gender ?? Gender.Male}
               id="gender"
               {...register("gender", {
-                required: "Birthday is required",
+                required: "Gender is required",
               })}
             >
               {Object.values(Gender).map((gender) => {
@@ -203,7 +224,7 @@ export default function ResidentFormClient({ id }: { id: string }) {
               id="area"
               defaultValue={resident.area ?? Area.Dennis1}
               {...register("area", {
-                required: "Birthday is required",
+                required: "Area is required",
               })}
             >
               {Object.values(Area).map((area) => {

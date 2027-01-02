@@ -1,8 +1,9 @@
 import { Router } from "express";
-import { viewAllResident } from "./controller";
+import { getAllResidents, getResidentStatistics } from "./controller";
 
 const staffRouter = Router();
 
-staffRouter.get("/view/residents", viewAllResident);
+staffRouter.get("/view/residents", getAllResidents);
+staffRouter.get("/view/resident-statistics", getResidentStatistics);
 
 export default staffRouter;

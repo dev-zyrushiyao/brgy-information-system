@@ -59,7 +59,7 @@ const navMenu: NavMenu[] = [
   {
     icon: <AiOutlineTeam size={24} />,
     label: "Register",
-    link: "/registration",
+    link: "/bis-registration",
     role: [Role.Administrator],
   },
   {

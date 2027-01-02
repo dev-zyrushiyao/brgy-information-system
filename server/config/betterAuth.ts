@@ -15,7 +15,7 @@ export const auth = betterAuth({
     provider: "postgresql",
   }),
 
-  logger: { level: "debug" },
+  // logger: { level: "debug" },
 
   trustedOrigins: [corsUrl],
   emailAndPassword: {

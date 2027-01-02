@@ -6,6 +6,7 @@ import {
   addResident,
   deleteResidentById,
   findResidentById,
+  findUserByEmail,
   findUserById,
   promoteRole,
   updateResidentRecord,
@@ -188,6 +189,46 @@ export async function promoteUser(req: Request, res: Response) {
     return res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
       status: false,
       message: `Failed to perform role update`,
+    });
+  }
+}
+
+export async function fetchUserByEmail(req: Request, res: Response) {
+  try {
+    const email =
+      typeof req.params.email === "string"
+        ? req.params.email.trim().toLowerCase()
+        : "";
+
+    //if email is empty, return bad request
+    if (!email) {
+      return res.status(HttpStatus.BAD_REQUEST).json({
+        status: false,
+        message: `Email is required`,
+      });
+    }
+
+    //check if email exist in the database
+    const userExist = await findUserByEmail(email);
+
+    //if email does not exist, return valid email
+    if (!userExist) {
+      return res.status(HttpStatus.NOT_FOUND).json({
+        status: false,
+        message: `Valid email`,
+      });
+    }
+
+    //if email exist, return invalid email
+    return res.status(HttpStatus.OK).json({
+      status: true,
+      message: `Invalid email`,
+    });
+  } catch (e) {
+    console.log(e);
+    return res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
+      status: false,
+      message: `Failed to fetch user by email`,
     });
   }
 }

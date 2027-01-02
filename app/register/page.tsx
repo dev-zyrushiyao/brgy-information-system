@@ -15,7 +15,6 @@ import { IoArrowBackCircleSharp } from "react-icons/io5";
 import Link from "next/link";
 import { RegisterForm } from "../client-utils/types/form";
 import PrimaryButton from "../components/PrimaryButton";
-import { signUpEmail } from "better-auth/api";
 import { userSignUp } from "../client-service/signUp";
 
 export default function Register() {
@@ -80,6 +79,8 @@ export default function Register() {
 
         <h5 className="text-center">
           Brgy Cinco Calamba <br /> Information System Registration Form
+          <br />
+          <span className="font-bold text-lg bg-amber-300">{`Use this registration only to create the first (admin) account , this doesn't have email validation checker it will show registration success but it won't create in the database`}</span>
         </h5>
 
         <div className="wrapper flex flex-col gap-5 p-5">

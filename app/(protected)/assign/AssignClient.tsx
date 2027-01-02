@@ -94,12 +94,12 @@ export default function AssignClient() {
         />
 
         <PrimaryButton label="Search User" type="submit" onClick={() => {}} />
+        <ToastContainer
+          position="bottom-right"
+          autoClose={2000}
+          transition={Slide}
+        />
       </form>
-      <ToastContainer
-        position="bottom-center"
-        autoClose={2000}
-        transition={Slide}
-      />
     </main>
   );
 }

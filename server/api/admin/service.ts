@@ -160,3 +160,18 @@ export async function promoteRole(user: User) {
     return null;
   }
 }
+
+export async function findUserByEmail(email: string): Promise<boolean> {
+  try {
+    const user = await prisma.user.findUnique({ where: { email } });
+
+    if (!user) {
+      return false;
+    }
+
+    return true;
+  } catch (e) {
+    console.log(e);
+    return false;
+  }
+}

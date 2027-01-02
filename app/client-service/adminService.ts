@@ -1,7 +1,6 @@
 import { domain, port } from "@/server/config/apiDomainPort";
-import residentDTO from "../client-utils/DTO/residentDTO";
 import { ResidentForm } from "../client-utils/types/form";
-import { FormResponse } from "@/server/server-utils/types/response";
+import { BetterAuthResponse, FormResponse } from "@/server/server-utils/types/response";
 import { User } from "@/src/generated/prisma/client";
 
 export async function adminPostResidence(residentForm: ResidentForm) {
@@ -217,5 +216,40 @@ export async function userPromote(id: string) {
   } catch (e) {
     console.log(e);
     return { status: false, message: `error: ${e}` } as FormResponse;
+  }
+}
+
+export async function checkUserEmail(email: string): Promise<BetterAuthResponse> {
+  try {
+    //check the email if exist in the database for registration
+    const res = await fetch(
+      `http://${domain}:${port}/api/admin/check-email/${email}`,
+      {
+        headers: { "Content-Type": "application/json" },
+        method: "POST",
+        credentials: "include",
+      },
+    );
+
+    const result = (await res.json()) as FormResponse;
+
+    //Valid email
+    if (!res.ok && res.status === 404) {
+      console.log(`${result.message}`);
+      return { code: "EMAIL_NOT_FOUND", message: `${result.message}` } as BetterAuthResponse;
+    }
+
+    //Invalid email - Internal server error
+    if (!res.ok) {
+      console.log(`${result.message}`);
+      return { code: "INTERNAL_SERVER_ERROR", message: `${result.message}` } as BetterAuthResponse;
+    }
+
+    //Email exist - Invalid email
+    console.log(`${result.message}`);
+    return { code: "EMAIL_EXISTS", message: `${result.message}` } as BetterAuthResponse;
+  } catch (e) {
+    console.log(e);
+    return { code: "INTERNAL_SERVER_ERROR", message: "An error occurred while checking the email." } as BetterAuthResponse;
   }
 }
